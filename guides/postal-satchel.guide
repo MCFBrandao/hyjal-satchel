@@ -1,0 +1,33 @@
+guide hyjal-satchel/postal-satchel
+title Free 18-Slot Bag and Speed Trinket
+levels 56-60
+zone Mount Hyjal
+category Miscellaneous
+coords live
+reward item 260307 "Hyjal Postal Satchel"
+reward text Hyjal Postal Clasp (+5% run and swim speed)
+why A free 18-slot bag and a speed trinket from one short mail chain.
+
+step Sebelia at the Summit of Eternity
+  zone Mount Hyjal
+  tip First visit? Enter through Darkwhisper Gorge, south of Everlook.
+  accept 93197 "Mending Communications" @70.8,51.4 -- She is inside the inn
+
+step Innkeeper Vizzie
+  zone Winterspring
+  turnin 93197 "Mending Communications" @61.4,38.8
+  accept 93406 "Unfrozen Deliveries" @61.4,38.8
+
+step Ice Thistle Yetis
+  zone Winterspring
+  tip Kill regular Ice Thistle Yetis. The quest text says north, but southeast of Everlook is the better spot.
+  complete 93406 "Unfrozen Deliveries" @66,41
+
+step Back to Vizzie
+  zone Winterspring
+  turnin 93406 "Unfrozen Deliveries" @61.4,38.8
+  accept 93269 "Top of the Post" @61.4,38.8
+
+step Claim your rewards
+  zone Mount Hyjal
+  turnin 93269 "Top of the Post" @70.8,51.4
