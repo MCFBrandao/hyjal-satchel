@@ -1,3 +1,9 @@
+# Publishes a new version of "Hyjal Satchel" to polestar.guide when you push a tag like v1.0.0:
+#   git tag -a v1.0.0 -m "What changed in this version"
+#   git push origin v1.0.0
+# The tag must match "version" in pack.json; the tag's message becomes the release notes.
+# Needs the repository secret POLESTAR_TOKEN: this guide's publish token, made in the studio
+# (Your guides > hyjal-satchel > Publishing).
 name: Publish to Polestar
 
 on:
@@ -16,6 +22,7 @@ defaults:
 
 env:
   POLESTAR_URL: https://polestar.guide/api/packs/hyjal-satchel/versions
+  # The folder with pack.json at its top, from the repository's root.
   GUIDE_DIR: .
 
 jobs:
@@ -59,9 +66,9 @@ jobs:
           for i in $(seq 60); do
             build=$(curl --fail-with-body --silent --show-error --retry 6 --retry-delay 10 -H "Authorization: Bearer $POLESTAR_TOKEN" "$POLESTAR_URL/${GITHUB_REF_NAME#v}")
             case "$(jq -r .status <<<"$build")" in
-              ready) echo "Built. Publishes after the malware scan (and review for a first version)."; exit 0 ;;
+              ready) echo "Built. It is published once its malware scan is clean (and a moderator has reviewed a first version)."; exit 0 ;;
               failed) jq . <<<"$build"; exit 1 ;;
             esac
             sleep 10
           done
-          echo "::notice::Still building after 10 minutes: check the Versions tab."
+          echo "::notice::Still building after 10 minutes: see the guide's Versions tab in the studio."
