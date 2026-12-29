@@ -40,7 +40,6 @@ jobs:
           code=$(curl --silent --show-error --max-time 30 -o "$RUNNER_TEMP/status.json" -w '%{http_code}' \
             -H "Authorization: Bearer $POLESTAR_TOKEN" "$POLESTAR_URL/$version")
           echo "Version $version: HTTP $code"
-          # This log is public, so print the field names and only the fields about status.
-          jq -c 'keys' "$RUNNER_TEMP/status.json" || true
-          jq 'with_entries(select((.key | test("status|state|review|version|publish|visib|scan|error"; "i")) and (.value | type != "object" and type != "array")))' "$RUNNER_TEMP/status.json" || true
+          # This log is public, so print only the fields about the version's status.
+          jq '{status, review, scan, held, latest, yanked, error}' "$RUNNER_TEMP/status.json" || true
           [[ "$code" == 200 ]] || { echo "::error::Polestar did not accept the request (HTTP $code)."; exit 1; }
