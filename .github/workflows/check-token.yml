@@ -1,0 +1,46 @@
+# Checks that the POLESTAR_TOKEN secret works, by asking polestar.guide for the status of the version
+# in pack.json. It only reads: nothing is uploaded or published.
+# Run it by hand from the Actions tab (Check Polestar token > Run workflow).
+name: Check Polestar token
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    paths: ['.github/workflows/check-token.yml']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  POLESTAR_URL: https://polestar.guide/api/packs/hyjal-satchel/versions
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Ask Polestar for the version's status
+        env:
+          POLESTAR_TOKEN: ${{ secrets.POLESTAR_TOKEN }}
+        run: |
+          if [[ -z "$POLESTAR_TOKEN" ]]; then
+            echo "::error::The POLESTAR_TOKEN secret is missing or empty."
+            exit 1
+          fi
+          version=$(jq -er .version pack.json)
+          code=$(curl --silent --show-error --max-time 30 -o "$RUNNER_TEMP/status.json" -w '%{http_code}' \
+            -H "Authorization: Bearer $POLESTAR_TOKEN" "$POLESTAR_URL/$version")
+          echo "Version $version: HTTP $code"
+          # This log is public, so print the field names and only the fields about status.
+          jq -c 'keys' "$RUNNER_TEMP/status.json" || true
+          jq 'with_entries(select((.key | test("status|state|review|version|publish|visib|scan|error"; "i")) and (.value | type != "object" and type != "array")))' "$RUNNER_TEMP/status.json" || true
+          [[ "$code" == 200 ]] || { echo "::error::Polestar did not accept the request (HTTP $code)."; exit 1; }
