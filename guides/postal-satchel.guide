@@ -5,7 +5,8 @@ zone Mount Hyjal
 category Miscellaneous
 coords live
 reward item 260307 "Hyjal Postal Satchel"
-reward text Hyjal Postal Clasp (+5% run and swim speed)
+reward item 260308 "Hyjal Postal Clasp"
+reward text +5% run and swim speed
 why A free 18-slot bag and a speed trinket from one short mail chain.
 
 step Sebelia at the Summit of Eternity
@@ -18,10 +19,64 @@ step Innkeeper Vizzie
   turnin 93197 "Mending Communications" @61.4,38.8
   accept 93406 "Unfrozen Deliveries" @61.4,38.8
 
+# The 49 Ice Thistle Yeti spawn points on Wowhead (WoW: Forever, NPC 7458), from the one
+# closest to Everlook to the cave mouth at 67,42 (found in game), then past it, then the
+# hills north of town.
 step Ice Thistle Yetis
+  loop
   zone Winterspring
-  tip Kill regular Ice Thistle Yetis. The quest text says north, but southeast of Everlook is the better spot.
-  complete 93406 "Unfrozen Deliveries" @66,41
+  tip You need 4 Missing Mail. Only the regular Ice Thistle Yeti drops it, about 1 in 5 kills. The cave mouth southeast of Everlook is a good place to find them, and more roam the hills north of town.
+  goto 64.2,39.8
+  goto 65.2,39.4
+  goto 65.2,39.6
+  goto 65.8,40.4
+  goto 66.2,41.2
+  goto 65.6,41.8
+  goto 65.2,41
+  goto 64.6,41.8
+  goto 64.4,41.8
+  goto 65.2,42.6
+  goto 65.8,44.8
+  goto 65.8,46
+  goto 66.6,46
+  goto 66.2,43.8
+  goto 66.2,42.6
+  goto 67,42
+  goto 67.2,43.2
+  goto 67.2,44.2
+  goto 67.4,44.8
+  goto 67.6,44.8
+  goto 67.6,44
+  goto 67.6,42.8
+  goto 67.4,41.8
+  goto 67.4,41.2
+  goto 67.8,41.6
+  goto 68,41.4
+  goto 68.8,41.2
+  goto 69.2,40
+  goto 69.8,40
+  goto 70.2,40.6
+  goto 71,40.6
+  goto 71.4,40.4
+  goto 71.6,40.2
+  goto 71.6,39.4
+  goto 70.8,39.2
+  goto 61.2,31.6
+  goto 59.8,32.8
+  goto 59.6,34.6
+  goto 59.4,34.6
+  goto 59.4,34.4
+  goto 58,33.2
+  goto 57.8,29
+  goto 57.8,27.8
+  goto 56.6,29.4
+  goto 56,30.8
+  goto 54.8,29.4
+  goto 54.6,29.6
+  goto 55.2,33.2
+  goto 52.4,32.6
+  goto 52.4,32.4
+  collect 258323 "Missing Mail" x4 quest 93406.1
 
 step Back to Vizzie
   zone Winterspring
