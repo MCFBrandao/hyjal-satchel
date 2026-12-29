@@ -22,6 +22,7 @@ step Innkeeper Vizzie
 # The 49 Ice Thistle Yeti spawn points on Wowhead (WoW: Forever, NPC 7458), from the one
 # closest to Everlook to the cave mouth at 67,42 (found in game), then past it, then the
 # hills north of town.
+# `kill` and not `collect`: a collect also targets Matriarchs, Patriarchs and Mezzir the Howler.
 step Ice Thistle Yetis
   loop
   zone Winterspring
@@ -76,7 +77,7 @@ step Ice Thistle Yetis
   goto 55.2,33.2
   goto 52.4,32.6
   goto 52.4,32.4
-  collect 258323 "Missing Mail" x4 quest 93406.1
+  kill 7458 "Ice Thistle Yeti" quest 93406.1 -- Loot 4 Missing Mail
 
 step Back to Vizzie
   zone Winterspring
