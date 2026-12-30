@@ -48,7 +48,7 @@ step Red Bag: the Half-Buried Mech
 # The island and the rig are south of the Tanaris map, where the game shows Kalimdor coordinates. The known
 # points (59.2,98.1 island, from a Wowhead comment; 59.2,99.6 Jurgens, from Polestar's data) only fit on the
 # Kalimdor map (1414): on it, Marcelo's corpse, 1,031 yards from the spit, is at about 59.3,97.5.
-# TODO before release: confirm the beach and Jurgens in game.
+# The beach (59.10,98.13) is Marcelo's own landing spot, from /polestar where. TODO: confirm Jurgens in game.
 step Red Bag: get ready for the swim
   zone Tanaris
   tip Stand on the tip of the sand spit and wait until you are at full health. Don't go during a sandstorm, and take off other swim speed gear: it slows the potion down.
@@ -56,9 +56,9 @@ step Red Bag: get ready for the swim
 
 step Red Bag: swim to the island
   zone Tanaris
-  tip Use one potion and swim straight to the closest beach of the island, to the right of the light. Don't stop, and don't go to the light: fatigue only ends near the beach. The arrow may stop before the deep water, so go by the island from there.
+  tip Use one potion and swim straight to the closest beach of the island, to the right of the light. Don't stop, and don't go to the light: fatigue only ends near the beach.
   use 226856 "Guided Buoyancy Accelerant" anywhere optional -- It keeps you swimming forward. Click the buff off to stop
-  goto 59.2,98.1 map 1414 "Island beach" r 40
+  goto 59.1,98.13 map 1414 "Island beach" r 40
 
 step Red Bag: Dr. Jurgens
   zone Tanaris
