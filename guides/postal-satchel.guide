@@ -273,13 +273,15 @@ step Barkskin Satchel: the caged Matriarch
   accept 91698 "Barkskin Breakout" @31.5,58.6
 
 # The `loop` points set the size of the circles. Without them Polestar draws one 125-yard circle round all the
-# Deadwood Wardens. These two hold the three spawns closest to the cage, and where recorded players got the key.
+# Deadwood Wardens. The first two hold the three spawns closest to the cage, and where recorded players got the
+# key. The third is where Marcelo got it (29,58 on screen; the Warden spawn there is 29.4,58.4).
 step Barkskin Satchel: Deadwood Key
   loop
   when onquest 91698
-  tip A Deadwood Warden near the cage has the key.
+  tip More than one Deadwood Warden can have the key. Start with the ones next to the cage, then go west.
   goto 31.2,57.7 r 15
   goto 30.7,58.5 r 15
+  goto 29.4,58.4 r 20
   collect 272936 "Deadwood Key" quest 91698.1
 
 step Barkskin Satchel: free the Matriarch
