@@ -4,14 +4,15 @@ levels 55-60
 zone Tanaris
 category Miscellaneous
 coords live
-keywords bag, satchel, red bag, hyjal
+keywords bag, satchel, red bag, hyjal, onyxia
 reward item 226697 "Red Bag"
 reward item 260307 "Hyjal Postal Satchel"
 reward item 260308 "Hyjal Postal Clasp"
 reward item 262801 "Barkskin Satchel"
+reward item 17966 "Onyxia Hide Backpack"
 reward text +5% run and swim speed
-why Three big bags so far: Red Bag (16), Hyjal Postal Satchel (18), Barkskin Satchel (18). Two more are on the way.
-version 4
+why Four big bags so far: Red Bag (16), Hyjal Postal Satchel (18), Barkskin Satchel (18), Onyxia Hide Backpack (18). One more is on the way.
+version 5
 
 # Order chosen by Marcelo: Red Bag, Hyjal Postal Satchel, Barkskin Satchel, Onyxia Hide Backpack,
 # Big Bauble Bag. Everything to buy for the whole guide goes in the first step.
@@ -381,3 +382,32 @@ step Barkskin Satchel: 15 beads for the bag
 
 step Barkskin Satchel: buy the bag
   buy 262801 "Barkskin Satchel" npc 256629 @21,78.6 -- Dala Fairmaw, 15 Deadwood Tribal Beads
+
+# ---- 4. Onyxia Hide Backpack: 18 slots, level 60, a 40-player raid, both factions ----
+# Marcelo's choice: the raid part only, and it starts only for an attuned player. The amulet has to be in
+# the bags to enter, so the `collect` goal is the check: it holds the guide here without the amulet.
+# TODO: name the attunement guide of the DG Quests pack in the tip once it is published.
+# Entrance: Dustwallow Marsh 52.1,75.8, from Polestar's own guides.
+
+step Level check: 60 for the Onyxia Hide Backpack
+  tip Onyxia's Lair needs level 60.
+  level 60
+
+step Attunement check: Drakefire Amulet
+  tip You are attuned if you have the Drakefire Amulet. Keep it in your bags, not in the bank; you don't have to wear it. Not attuned yet? Finish the Onyxia attunement quests first, then come back: this part starts by itself once the amulet is in your bags.
+  collect 16309 "Drakefire Amulet" x1 anywhere
+  note "The attunement starts with Helendis Riverhorn at Morgan's Vigil in Burning Steppes." only Alliance
+  note "The attunement starts with Warlord Goretooth at Kargath in the Badlands." only Horde
+
+step Onyxia Hide Backpack: Onyxia's Lair
+  zone Dustwallow Marsh
+  tip A 40-player raid, so join a raid group before you travel. The entrance is in the Wyrmbog, in the south of the zone.
+  note "Fly to Theramore." only Alliance
+  note "Fly to Brackenwall Village." only Horde
+  enter "Onyxia's Lair" @52.1,75.8
+
+step Onyxia Hide Backpack: defeat Onyxia
+  zone Dustwallow Marsh
+  tip The bag is a random drop and the raid shares the loot. No luck? The raid resets every week, so come back after the reset.
+  kill 10184 "Onyxia" @52.1,75.8 group 40
+  collect 17966 "Onyxia Hide Backpack" @52.1,75.8 group 40
