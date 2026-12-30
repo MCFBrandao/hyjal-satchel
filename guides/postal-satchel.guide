@@ -8,9 +8,10 @@ keywords bag, satchel, red bag, hyjal
 reward item 226697 "Red Bag"
 reward item 260307 "Hyjal Postal Satchel"
 reward item 260308 "Hyjal Postal Clasp"
+reward item 262801 "Barkskin Satchel"
 reward text +5% run and swim speed
-why Two big bags so far, Red Bag (16) and Hyjal Postal Satchel (18). Three more are on the way.
-version 3
+why Three big bags so far: Red Bag (16), Hyjal Postal Satchel (18), Barkskin Satchel (18). Two more are on the way.
+version 4
 
 # Order chosen by Marcelo: Red Bag, Hyjal Postal Satchel, Barkskin Satchel, Onyxia Hide Backpack,
 # Big Bauble Bag. Everything to buy for the whole guide goes in the first step.
@@ -147,3 +148,236 @@ step Hyjal Satchel: back to Vizzie
 step Hyjal Satchel: claim your rewards
   zone Mount Hyjal
   turnin 93269 "Top of the Post" @70.8,51.4
+
+# ---- 3. Barkskin Satchel: 18 slots, Honored with Barkskin Burrow, both factions ----
+# Routes, NPC and quest places: Polestar's own Mount Hyjal guide, forever-db and player recordings
+# (GPL-3.0); reputation per quest: Wowhead (WoW: Forever).
+# Every character starts at Hostile, 3,400 below Neutral, so Honored is 12,400 away. The 18 quests below
+# pay 5,250 of it. Beads for Brerufa (93925) pays 150 for 8 beads and covers the rest: about 48 hand-ins.
+# Which quests wait for Neutral or Friendly is worked out from the quests' chains and from a Wowhead
+# player's note that each standing opens about 1,500 worth: to confirm in game.
+
+step Level check: 54 for the Barkskin Satchel
+  tip The Barkskin quests start at level 54. Three later ones need level 59.
+  level 54
+
+step Barkskin Satchel: Brerufa
+  zone Mount Hyjal
+  tip The longest bag of the guide: it needs Honored with Barkskin Burrow, a few hours of furbolgs. Brerufa waits just north of the burrow, in the southwest. Don't attack the Barkskin furbolgs, only the Deadwood.
+  accept 93952 "Balance Through Strength" @20.6,71.6
+
+step Barkskin Satchel: Deadwood Den Guardians
+  loop
+  tip Loot every furbolg and keep all Deadwood Tribal Beads: they are your reputation and the price of the bag.
+  goto 23.4,70
+  goto 22.3,66
+  goto 23.8,64
+  goto 25.4,74.6
+  kill 252063 "Deadwood Den Guardian" x9 quest 93952.1
+
+step Barkskin Satchel: back to Brerufa
+  turnin 93952 "Balance Through Strength" @20.6,71.6
+  accept 92111 "Of Friend and Fur" @20.6,71.6
+
+step Barkskin Satchel: Osi Mistpaw
+  turnin 92111 "Of Friend and Fur" @21,80 -- Inside the burrow, at the far end
+  accept 93831 "Sweetpaw Jam" @21,80
+
+step Barkskin Satchel: Bear Berries
+  loop
+  tip Green bushes with red dots, most of them east of the burrow. Avoid Grimroot, a level 60 elite treant on the slopes to the west.
+  goto 23.5,75.5
+  goto 24.8,77.5
+  goto 27.5,77
+  goto 31,78.9
+  goto 33.4,76.7
+  goto 20.3,71.2
+  goto 19.4,66.5
+  collect 262818 "Bear Berries" x30 quest 93831.1
+
+step Barkskin Satchel: the elders
+  turnin 93831 "Sweetpaw Jam" @21,80
+  accept 91697 "Meet the Elders" @21,80
+  talk 256650 "Elder Pinespeaker" quest 91697.1 @21.6,79.4
+  talk 256627 "Elder Mistpaw" quest 91697.2 @21.6,79
+  turnin 91697 "Meet the Elders" @21.6,79
+  accept 93826 "Deal Dread to Deadwood" @21.6,79
+  accept 93825 "Barkbound Blessings" @20.8,79.8 -- Suma Mossmane
+  accept 93827 "Windswept Wards" @20.6,78.8 -- Thobon Sapclaw
+
+step Barkskin Satchel: Moonveil Moss
+  loop
+  tip Small green patches on the tree trunks, not on the ground.
+  goto 25.5,79.3
+  goto 29.1,81.2
+  goto 31.9,83.2
+  goto 30.8,79
+  goto 34.1,79.9
+  goto 36.6,80
+  goto 33.4,76.6
+  goto 37.1,74.1
+  goto 33.2,70.4
+  goto 36.4,66.8
+  collect 262802 "Moonveil Moss" x12 quest 93825.1
+
+step Barkskin Satchel: Enchanted Harpy Amulets
+  loop
+  tip The Wormwing harpies nest in the middle of the zone, north-west of the Shrine of Aviana.
+  goto 44.9,57
+  goto 46.4,58.1
+  goto 49,57.1
+  goto 51.2,57.6
+  goto 50.1,59.5
+  goto 52.8,61.7
+  goto 54.7,58.3
+  collect 263028 "Enchanted Harpy Amulet" x16 quest 93827.1
+
+step Barkskin Satchel: Totemics and Fel-Tenders
+  loop
+  goto 32.4,74.6
+  goto 30.5,73.3
+  goto 28.4,74.4
+  goto 25.4,73.8
+  goto 24.2,71.5
+  goto 22.8,68.2
+  goto 22.2,65.4
+  kill 252116 "Deadwood Totemic" x8 quest 93826.1
+  kill 252096 "Deadwood Fel-Tender" x8 quest 93826.2
+
+step Barkskin Satchel: free the Matriarch
+  tip Enter Deadwood Den and follow the tunnel north-east. A Deadwood Warden near the cage has the key. The walk out is slow. Stay off the bottom pond: a level 59 elite is there.
+  goto 24.1,63.7 "Mouth of Deadwood Den"
+  accept 91698 "Barkskin Breakout" @31.5,58.6
+  collect 272936 "Deadwood Key" quest 91698.1 @31.1,57.4
+  turnin 91698 "Barkskin Breakout" @31.5,58.6
+  accept 91696 "Open Season" @31.5,58.6
+  complete 91696 "Open Season" @30.9,58.1
+
+step Barkskin Satchel: hand in at the burrow
+  turnin 91696 "Open Season" @20.6,71.6 -- Brerufa, outside
+  turnin 93826 "Deal Dread to Deadwood" @21.6,79.4 -- Elder Pinespeaker
+  turnin 93825 "Barkbound Blessings" @20.8,79.8 -- Suma Mossmane
+  turnin 93827 "Windswept Wards" @20.6,78.8 -- Thobon Sapclaw
+  accept 94504 "Barkskin Beginnings" @21.6,79 -- Elder Mistpaw
+  accept 96666 "Burrow Bonding" @21.6,79.4 -- Elder Pinespeaker
+
+step Barkskin Satchel: beads to Neutral
+  loop
+  tip Give Brerufa 8 Deadwood Tribal Beads for 150 reputation, as many times as it takes. About 8 hand-ins if you did every quest.
+  goto 24,70
+  goto 25.4,74
+  goto 28.4,74.4
+  goto 32.4,74.6
+  goto 36,72
+  goto 38,67.5
+  collect 263439 "Deadwood Tribal Beads" x8 optional
+  turnin 93925 "Beads for Brerufa" direct optional @20.6,71.6
+  rep 2747 "Barkskin Burrow" Neutral
+
+step Barkskin Satchel: Neutral quests
+  tip Fennar's and Dala's quests need level 59.
+  turnin 94504 "Barkskin Beginnings" @21.6,79 -- Elder Mistpaw
+  accept 93833 "Wicked Wisdom" @21.6,79.4 -- Elder Pinespeaker
+  accept 93834 "Burrow Beetles" lvl 59 @21,78.6 -- Dala Fairmaw
+  accept 93828 "Herbs of the Hollow" lvl 59 @20.2,78.2 -- Fennar Mossmane
+  accept 93830 "Water of Hyjal" lvl 59 @20.2,78.2 -- Fennar Mossmane
+
+step Barkskin Satchel: inside the burrow
+  when onquest 93828, 93834
+  tip The herbs are dark red and hang from ropes. The beetles crawl all over the burrow.
+  interact 617129 "Dried Hanging Herbs" quest 93828.1 @21.3,78.8
+  collect 262803 "Burrow Beetle Bits" x10 quest 93834.1 @21.2,79.4
+
+step Barkskin Satchel: Hyjal Owls
+  loop
+  tip The bodies drop more often the more you have.
+  goto 26.1,77.6
+  goto 28.4,78.6
+  goto 30.4,82
+  goto 32.3,77.6
+  goto 34.4,80.2
+  goto 34.8,76.7
+  goto 36.6,79.4
+  collect 262816 "Intact Owl Body" x5 quest 93833.1
+
+step Barkskin Satchel: fill the waterskin
+  when onquest 93830
+  use 263029 "Empty Waterskin" quest 93830.1 @23,65.2 -- At the edge of the pond outside Deadwood Den
+
+step Barkskin Satchel: hand in the Neutral quests
+  turnin 93833 "Wicked Wisdom" @21.6,79.4 -- Elder Pinespeaker
+  turnin 93834 "Burrow Beetles" @21,78.6 -- Dala Fairmaw
+  turnin 93828 "Herbs of the Hollow" @20.2,78.2 -- Fennar Mossmane
+  turnin 93830 "Water of Hyjal" @20.2,78.2 -- Fennar Mossmane
+
+step Barkskin Satchel: beads to Friendly
+  loop
+  tip About 10 hand-ins of 8 beads if you did every quest.
+  goto 24,70
+  goto 25.4,74
+  goto 28.4,74.4
+  goto 32.4,74.6
+  goto 36,72
+  goto 38,67.5
+  collect 263439 "Deadwood Tribal Beads" x8 optional
+  turnin 93925 "Beads for Brerufa" direct optional @20.6,71.6
+  rep 2747 "Barkskin Burrow" Friendly
+
+step Barkskin Satchel: Friendly quests
+  turnin 96666 "Burrow Bonding" @21.6,79.4 -- Elder Pinespeaker
+  accept 95108 "Mystic Mix" @21.6,79.4 -- Elder Pinespeaker
+  accept 95107 "Deeproar Down" @21.6,79 -- Elder Mistpaw
+  accept 93832 "Shatter the Stonewatchers" @21.6,79 -- Elder Mistpaw
+  accept 95273 "Water of Hyjal" @20.2,78.2 -- Fennar Mossmane
+
+step Barkskin Satchel: Deadwood Den
+  tip All three are inside the den. The tonic summons a level 59 elite at the pond at the bottom, about 14,000 health: bring a friend if you can.
+  kill 259875 "Chieftain Deeproar" quest 95107.1 @26.5,59.4
+  collect 268507 "Broken Staff" quest 95107.2 @26.5,59.4
+  kill 259876 "Deadwood Death Mystic" x2 quest 95108.1 @28.9,60.2
+  complete 95108 "Mystic Mix" @28.9,60.2 -- Destroy the two cauldrons in the den
+  use 274373 "Barkskin Purification Tonic" quest 95273.1 @31.8,60.9
+
+step Barkskin Satchel: Eternal Sentries
+  loop
+  tip They look like statues on the walls of the ruined Alliance base, and wake up when you walk close.
+  goto 27.2,56.6
+  goto 25.5,57.3
+  goto 24.7,53.6
+  goto 23.4,52.2
+  goto 22.2,53.7
+  goto 22.4,51
+  goto 24.4,51.2
+  goto 25.8,53
+  kill 249237 "Eternal Sentry" x6 quest 93832.1
+
+step Barkskin Satchel: hand in the Friendly quests
+  turnin 95107 "Deeproar Down" @21.6,79.4 -- Elder Pinespeaker
+  turnin 95108 "Mystic Mix" @21.6,79 -- Elder Mistpaw
+  turnin 93832 "Shatter the Stonewatchers" @21.6,79 -- Elder Mistpaw
+  turnin 95273 "Water of Hyjal" @20.2,78.2 -- Fennar Mossmane
+
+step Barkskin Satchel: beads to Honored
+  loop
+  tip The long part: about 30 hand-ins of 8 beads if you did every quest. Keep 15 beads for the bag.
+  goto 24,70
+  goto 25.4,74
+  goto 28.4,74.4
+  goto 32.4,74.6
+  goto 36,72
+  goto 38,67.5
+  collect 263439 "Deadwood Tribal Beads" x8 optional
+  turnin 93925 "Beads for Brerufa" direct optional @20.6,71.6
+  rep 2747 "Barkskin Burrow" Honored
+
+step Barkskin Satchel: 15 beads for the bag
+  loop
+  when !has 262801
+  goto 24,70
+  goto 25.4,74
+  goto 28.4,74.4
+  goto 32.4,74.6
+  collect 263439 "Deadwood Tribal Beads" x15
+
+step Barkskin Satchel: buy the bag
+  buy 262801 "Barkskin Satchel" npc 256629 @21,78.6 -- Dala Fairmaw, 15 Deadwood Tribal Beads

@@ -6,6 +6,6 @@ A Polestar community guide for WoW: Forever.
 |---|---|---|---|
 | 1 | Red Bag | 16 | In the guide |
 | 2 | Hyjal Postal Satchel | 18 | In the guide |
-| 3 | Barkskin Satchel | 18 | Planned |
+| 3 | Barkskin Satchel | 18 | In the guide |
 | 4 | Onyxia Hide Backpack | 18 | Planned |
 | 5 | Big Bauble Bag | 22 | Planned |
