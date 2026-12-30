@@ -1,20 +1,70 @@
 guide hyjal-satchel/postal-satchel
-title Free 18-Slot Bag and Speed Trinket
-levels 56-60
-zone Mount Hyjal
+title Big Bags: 5 End Game Bags (16-22 slots)
+levels 55-60
+zone Tanaris
 category Miscellaneous
 coords live
+keywords bag, satchel, red bag, hyjal
+reward item 226697 "Red Bag"
 reward item 260307 "Hyjal Postal Satchel"
 reward item 260308 "Hyjal Postal Clasp"
 reward text +5% run and swim speed
-why A free 18-slot bag and a speed trinket from one short mail chain.
+why Two big bags so far, Red Bag (16) and Hyjal Postal Satchel (18). Three more are on the way.
+version 2
 
-step Sebelia at the Summit of Eternity
+# Order chosen by Marcelo: Red Bag, Hyjal Postal Satchel, Barkskin Satchel, Onyxia Hide Backpack,
+# Big Bauble Bag. Everything to buy for the whole guide goes in the first step.
+
+# ---- Shopping ----
+
+# Wowhead players split on the swim to Dr. Jurgens: the quest's own potion is enough for most, but
+# some drowned. The Draught works while mounted.
+step Shopping: Auction House
+  when !turnedin 84137
+  tip Optional. The Red Bag chain has a long swim through fatigue water. This potion lets you ride across on your mount.
+  auction 8827 "Draught of Water Walking" x1 either
+  task "Skip it: the quest gives you a swim potion" either
+
+# ---- 1. Red Bag: 16 slots, level 55, every class and both factions ----
+
+step Red Bag: the Half-Buried Mech
+  zone Tanaris
+  tip On the beach at the far south of Tanaris. You need level 55.
+  accept 84135 "Beach Bot" @59.2,91.5
+  turnin 84135 "Beach Bot" @59.2,91.5 -- Click the hatch on the same mech, you don't need a rock
+  accept 84137 "Mechanical Romance" @59.2,91.5
+
+# The island and the oil rig: 59.2,98.1 and 59.2,99.7 from Wowhead comments; the rig matches the
+# spawn of NPC 228956 in Polestar's data.
+step Red Bag: swim to Dr. Jurgens
+  zone Tanaris
+  tip Go at full health and not during a sandstorm. Head straight south past the lighthouse and don't stop: fatigue starts on the way. Don't wear other swim speed gear, it slows the potion down.
+  use 226856 "Guided Buoyancy Accelerant" anywhere optional -- It keeps you swimming forward. Click the buff off to stop
+  goto 59.2,98.1 "First island" r 40
+  turnin 84137 "Mechanical Romance" @59.2,99.7 -- At the top of the oil rig behind the island
+  accept 84138 "Frosty Favors" @59.2,99.7
+
+step Red Bag: Nami in Everlook
+  zone Winterspring
+  tip The swim potion has 3 charges, so you can use one to get back to the beach.
+  turnin 84138 "Frosty Favors" @61.2,37
+  accept 84146 "Red Bag Blues" @61.2,37
+
+step Red Bag: the smugglers' camp
+  zone Burning Steppes
+  tip Level 59 smugglers and bootleggers guard the camp.
+  goto 59,29 "Start of the path up"
+  turnin 84146 "Red Bag Blues" @53,24.5 -- Click the Red Bag on the table. You don't go back to Nami
+  note "The Red Bag lowers your stealth by 2 levels while worn. Keep it in a bank slot to avoid that." only Rogue,Druid
+
+# ---- 2. Hyjal Postal Satchel: 18 slots, level 56, both factions ----
+
+step Hyjal Satchel: Sebelia at the Summit of Eternity
   zone Mount Hyjal
   tip First visit? Enter through Darkwhisper Gorge, south of Everlook.
   accept 93197 "Mending Communications" @70.8,51.4 -- She is inside the inn
 
-step Innkeeper Vizzie
+step Hyjal Satchel: Innkeeper Vizzie
   zone Winterspring
   turnin 93197 "Mending Communications" @61.4,38.8
   accept 93406 "Unfrozen Deliveries" @61.4,38.8
@@ -23,7 +73,7 @@ step Innkeeper Vizzie
 # closest to Everlook to the cave mouth at 67,42 (found in game), then past it, then the
 # hills north of town.
 # `kill` and not `collect`: a collect also targets Matriarchs, Patriarchs and Mezzir the Howler.
-step Ice Thistle Yetis
+step Hyjal Satchel: Ice Thistle Yetis
   loop
   zone Winterspring
   tip You need 4 Missing Mail. Only the regular Ice Thistle Yeti drops it, about 1 in 5 kills. The cave mouth southeast of Everlook is a good place to find them, and more roam the hills north of town.
@@ -79,11 +129,11 @@ step Ice Thistle Yetis
   goto 52.4,32.4
   kill 7458 "Ice Thistle Yeti" quest 93406.1 -- Loot 4 Missing Mail
 
-step Back to Vizzie
+step Hyjal Satchel: back to Vizzie
   zone Winterspring
   turnin 93406 "Unfrozen Deliveries" @61.4,38.8
   accept 93269 "Top of the Post" @61.4,38.8
 
-step Claim your rewards
+step Hyjal Satchel: claim your rewards
   zone Mount Hyjal
   turnin 93269 "Top of the Post" @70.8,51.4
