@@ -43,21 +43,28 @@ step Red Bag: the Half-Buried Mech
   turnin 84135 "Beach Bot" @59.2,91.5 -- Click the hatch on the same mech, you don't need a rock
   accept 84137 "Mechanical Romance" @59.2,91.5
 
-# Marcelo, in game (30 December 2026): fatigue does not end at the oil rig with the light, only close to
-# the beach of the island to its right. So swim to that beach first, then go on to Dr. Jurgens.
-# TODO before release: beach and rig coordinates from the game. Now: 59.2,98.1 from a Wowhead comment, and
-# 59.2,99.7 from the spawn of NPC 228956 in Polestar's data.
+# Marcelo, in game (30 December 2026): start from the sand spit at 59,93 with full health and one potion, and
+# swim straight to the island. Fatigue does not end at the light, only close to the island's beach.
+# The island and the rig are south of the Tanaris map, where the game shows Kalimdor coordinates. The known
+# points (59.2,98.1 island, from a Wowhead comment; 59.2,99.6 Jurgens, from Polestar's data) only fit on the
+# Kalimdor map (1414): on it, Marcelo's corpse, 1,031 yards from the spit, is at about 59.3,97.5.
+# TODO before release: confirm the beach and Jurgens in game.
+step Red Bag: get ready for the swim
+  zone Tanaris
+  tip Stand on the tip of the sand spit and wait until you are at full health. Don't go during a sandstorm, and take off other swim speed gear: it slows the potion down.
+  goto 59,93 "Tip of the sand spit" r 30
+
 step Red Bag: swim to the island
   zone Tanaris
-  tip Aim for the closest beach of the island to the right of the light, not for the light itself: fatigue only ends near that beach. The arrow may stop before the deep water, so go by the island from there. Go at full health and not during a sandstorm, and don't stop on the way. Don't wear other swim speed gear, it slows the potion down.
+  tip Use one potion and swim straight to the closest beach of the island, to the right of the light. Don't stop, and don't go to the light: fatigue only ends near the beach. The arrow may stop before the deep water, so go by the island from there.
   use 226856 "Guided Buoyancy Accelerant" anywhere optional -- It keeps you swimming forward. Click the buff off to stop
-  goto 59.2,98.1 "Island beach" r 40
+  goto 59.2,98.1 map 1414 "Island beach" r 40
 
 step Red Bag: Dr. Jurgens
   zone Tanaris
-  tip Rest on the beach until your health and fatigue are back to full, then go on to the oil rig with the light.
-  turnin 84137 "Mechanical Romance" @59.2,99.7 -- At the top of the oil rig
-  accept 84138 "Frosty Favors" @59.2,99.7
+  tip Get back to full health on the beach first. The oil rig is further south, past the island.
+  turnin 84137 "Mechanical Romance" map 1414 @59.2,99.6 -- At the top of the oil rig
+  accept 84138 "Frosty Favors" map 1414 @59.2,99.6
 
 step Red Bag: Nami in Everlook
   zone Winterspring
