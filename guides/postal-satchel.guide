@@ -177,6 +177,7 @@ step Hyjal Satchel: claim your rewards
 # (GPL-3.0); reputation per quest: Wowhead (WoW: Forever).
 # Every character starts at Hostile, 3,400 below Neutral, so Honored is 12,400 away. The 17 quests below that give reputation
 # pay 5,250 of it. Beads for Brerufa (93925) pays 150 for 8 beads and covers the rest: about 48 hand-ins.
+# Fewer in practice: the chat also showed +5 reputation in Deadwood Den, probably from a kill (seen in game 2026-12-30).
 # Which quests wait for Neutral or Friendly is worked out from the quests' chains and from a Wowhead
 # player's note that each standing opens about 1,500 worth: to confirm in game.
 
@@ -284,11 +285,13 @@ step Barkskin Satchel: Deadwood Key
   goto 29.4,58.4 r 20
   collect 272936 "Deadwood Key" quest 91698.1
 
+# Polestar leads an escort to the place on `complete`, so that is the way out of the den, not the cage.
+# The mouth of the den is an estimate until the exact spot is read in game.
 step Barkskin Satchel: free the Matriarch
-  tip The walk out is slow.
+  tip Stay close to the Matriarch and walk with her to the mouth of the den. The walk is slow.
   turnin 91698 "Barkskin Breakout" @31.5,58.6
   accept 91696 "Open Season" @31.5,58.6
-  complete 91696 "Open Season" @30.9,58.1
+  complete 91696 "Open Season" @24.1,63.7
 
 step Barkskin Satchel: hand in at the burrow
   turnin 91696 "Open Season" @20.6,71.6 -- Brerufa, outside
@@ -300,7 +303,7 @@ step Barkskin Satchel: hand in at the burrow
 
 step Barkskin Satchel: beads to Neutral
   loop
-  tip Give Brerufa 8 Deadwood Tribal Beads for 150 reputation, as many times as it takes. About 8 hand-ins if you did every quest.
+  tip Give Brerufa 8 Deadwood Tribal Beads for 150 reputation, as many times as it takes. At most about 8 hand-ins if you did every quest.
   goto 24,70
   goto 25.4,74
   goto 28.4,74.4
@@ -349,7 +352,7 @@ step Barkskin Satchel: hand in the Neutral quests
 
 step Barkskin Satchel: beads to Friendly
   loop
-  tip About 10 hand-ins of 8 beads if you did every quest.
+  tip At most about 10 hand-ins of 8 beads if you did every quest.
   goto 24,70
   goto 25.4,74
   goto 28.4,74.4
@@ -396,7 +399,7 @@ step Barkskin Satchel: hand in the Friendly quests
 
 step Barkskin Satchel: beads to Honored
   loop
-  tip The long part: about 30 hand-ins of 8 beads if you did every quest. Keep 15 beads for the bag.
+  tip The long part: at most about 30 hand-ins of 8 beads if you did every quest. Keep 15 beads for the bag.
   goto 24,70
   goto 25.4,74
   goto 28.4,74.4
