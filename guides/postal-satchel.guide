@@ -10,10 +10,16 @@ reward item 260307 "Hyjal Postal Satchel"
 reward item 260308 "Hyjal Postal Clasp"
 reward text +5% run and swim speed
 why Two big bags so far, Red Bag (16) and Hyjal Postal Satchel (18). Three more are on the way.
-version 2
+version 3
 
 # Order chosen by Marcelo: Red Bag, Hyjal Postal Satchel, Barkskin Satchel, Onyxia Hide Backpack,
 # Big Bauble Bag. Everything to buy for the whole guide goes in the first step.
+
+# Marcelo's standard: a level check before each bag. A `level` goal ticks itself for a character
+# already there and holds the guide for one who isn't.
+step Level check: 55 for the Red Bag
+  tip The Red Bag quests need level 55.
+  level 55
 
 # ---- Shopping ----
 
@@ -29,7 +35,7 @@ step Shopping: Auction House
 
 step Red Bag: the Half-Buried Mech
   zone Tanaris
-  tip On the beach at the far south of Tanaris. You need level 55.
+  tip On the beach at the far south of Tanaris.
   accept 84135 "Beach Bot" @59.2,91.5
   turnin 84135 "Beach Bot" @59.2,91.5 -- Click the hatch on the same mech, you don't need a rock
   accept 84137 "Mechanical Romance" @59.2,91.5
@@ -58,6 +64,10 @@ step Red Bag: the smugglers' camp
   note "The Red Bag lowers your stealth by 2 levels while worn. Keep it in a bank slot to avoid that." only Rogue,Druid
 
 # ---- 2. Hyjal Postal Satchel: 18 slots, level 56, both factions ----
+
+step Level check: 56 for the Hyjal Satchel
+  tip The Hyjal Satchel quests need level 56.
+  level 56
 
 step Hyjal Satchel: Sebelia at the Summit of Eternity
   zone Mount Hyjal
