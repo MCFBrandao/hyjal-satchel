@@ -13,7 +13,7 @@ reward item 17966 "Onyxia Hide Backpack"
 reward item 294110 "Big Bauble Bag"
 reward text +5% run and swim speed
 why Five big bags: Red Bag (16), Hyjal Postal Satchel (18), Barkskin Satchel (18), Onyxia Hide Backpack (18), Big Bauble Bag (22).
-version 6
+version 7
 
 # Order chosen by Marcelo: Red Bag, Hyjal Postal Satchel, Barkskin Satchel, Onyxia Hide Backpack,
 # Big Bauble Bag. Everything to buy for the whole guide goes in the first step.
@@ -47,10 +47,10 @@ step Red Bag: the Half-Buried Mech
 # spawn of NPC 228956 in Polestar's data.
 step Red Bag: swim to Dr. Jurgens
   zone Tanaris
-  tip Go at full health and not during a sandstorm. Head straight south past the lighthouse and don't stop: fatigue starts on the way. Don't wear other swim speed gear, it slows the potion down.
+  tip Swim to the light: it is on top of the oil rig, where Dr. Jurgens is. The arrow may stop before the deep water, so go by the light from there. Go at full health and not during a sandstorm, and don't stop: fatigue starts on the way. Don't wear other swim speed gear, it slows the potion down.
   use 226856 "Guided Buoyancy Accelerant" anywhere optional -- It keeps you swimming forward. Click the buff off to stop
   goto 59.2,98.1 "First island" r 40
-  turnin 84137 "Mechanical Romance" @59.2,99.7 -- At the top of the oil rig behind the island
+  turnin 84137 "Mechanical Romance" @59.2,99.7 -- At the top of the oil rig with the light
   accept 84138 "Frosty Favors" @59.2,99.7
 
 step Red Bag: Nami in Everlook
