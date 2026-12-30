@@ -178,6 +178,7 @@ step Hyjal Satchel: claim your rewards
 # Every character starts at Hostile, 3,400 below Neutral, so Honored is 12,400 away. The 17 quests below that give reputation
 # pay 5,250 of it. Beads for Brerufa (93925) pays 150 for 8 beads and covers the rest: about 48 hand-ins.
 # Fewer in practice: Deadwood kills give 5 or 6 reputation each (seen in game 2026-12-30, at Unfriendly).
+# Marcelo stood at Unfriendly 2547/3000 after the first quests, so 3 hand-ins from Neutral. Quests alone would leave 8.
 # Which quests wait for Neutral or Friendly is worked out from the quests' chains and from a Wowhead
 # player's note that each standing opens about 1,500 worth: to confirm in game.
 
@@ -302,7 +303,7 @@ step Barkskin Satchel: hand in at the burrow
 
 step Barkskin Satchel: beads to Neutral
   loop
-  tip Give Brerufa 8 Deadwood Tribal Beads for 150 reputation, as many times as it takes. At most about 8 hand-ins if you did every quest.
+  tip Give Brerufa 8 Deadwood Tribal Beads for 150 reputation, as many times as it takes. About 3 to 6 hand-ins if you did every quest: the furbolgs you kill count too.
   goto 24,70
   goto 25.4,74
   goto 28.4,74.4
