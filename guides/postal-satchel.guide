@@ -299,7 +299,6 @@ step Barkskin Satchel: hand in at the burrow
   turnin 93825 "Barkbound Blessings" @20.8,79.8 -- Suma Mossmane
   turnin 93827 "Windswept Wards" @20.6,78.8 -- Thobon Sapclaw
   accept 94504 "Barkskin Beginnings" @21.6,79 -- Elder Mistpaw
-  accept 96666 "Burrow Bonding" @21.6,79.4 -- Elder Pinespeaker
 
 step Barkskin Satchel: beads to Neutral
   loop
@@ -314,9 +313,11 @@ step Barkskin Satchel: beads to Neutral
   turnin 93925 "Beads for Brerufa" direct optional @20.6,71.6
   rep 2747 "Barkskin Burrow" Neutral
 
+# Burrow Bonding asks for Friendly. Elder Pinespeaker did not offer it at Unfriendly (seen in game 2026-12-30).
 step Barkskin Satchel: Neutral quests
   tip Fennar's and Dala's quests need level 59.
   turnin 94504 "Barkskin Beginnings" @21.6,79 -- Elder Mistpaw
+  accept 96666 "Burrow Bonding" @21.6,79.4 -- Elder Pinespeaker
   accept 93833 "Wicked Wisdom" @21.6,79.4 -- Elder Pinespeaker
   accept 93834 "Burrow Beetles" lvl 59 @21,78.6 -- Dala Fairmaw
   accept 93828 "Herbs of the Hollow" lvl 59 @20.2,78.2 -- Fennar Mossmane
