@@ -4,15 +4,16 @@ levels 55-60
 zone Tanaris
 category Miscellaneous
 coords live
-keywords bag, satchel, red bag, hyjal, onyxia
+keywords bag, satchel, red bag, hyjal, onyxia, bauble
 reward item 226697 "Red Bag"
 reward item 260307 "Hyjal Postal Satchel"
 reward item 260308 "Hyjal Postal Clasp"
 reward item 262801 "Barkskin Satchel"
 reward item 17966 "Onyxia Hide Backpack"
+reward item 294110 "Big Bauble Bag"
 reward text +5% run and swim speed
-why Four big bags so far: Red Bag (16), Hyjal Postal Satchel (18), Barkskin Satchel (18), Onyxia Hide Backpack (18). One more is on the way.
-version 5
+why Five big bags: Red Bag (16), Hyjal Postal Satchel (18), Barkskin Satchel (18), Onyxia Hide Backpack (18), Big Bauble Bag (22).
+version 6
 
 # Order chosen by Marcelo: Red Bag, Hyjal Postal Satchel, Barkskin Satchel, Onyxia Hide Backpack,
 # Big Bauble Bag. Everything to buy for the whole guide goes in the first step.
@@ -385,8 +386,10 @@ step Barkskin Satchel: buy the bag
 
 # ---- 4. Onyxia Hide Backpack: 18 slots, level 60, a 40-player raid, both factions ----
 # Marcelo's choice: the raid part only, and it starts only for an attuned player. The amulet has to be in
-# the bags to enter, so the `collect` goal is the check: it holds the guide here without the amulet.
-# TODO: name the attunement guide of the DG Quests pack in the tip once it is published.
+# the bags to enter, so the `collect` goal is the check. The `task` lines let a player who isn't attuned,
+# or whose raid had no bag this week, go on to the Big Bauble Bag, which needs neither.
+# The attunement itself is in Marcelo's DG Quests pack. `next` can't link to another community pack, so
+# the tip names the guide.
 # Entrance: Dustwallow Marsh 52.1,75.8, from Polestar's own guides.
 
 step Level check: 60 for the Onyxia Hide Backpack
@@ -394,20 +397,69 @@ step Level check: 60 for the Onyxia Hide Backpack
   level 60
 
 step Attunement check: Drakefire Amulet
-  tip You are attuned if you have the Drakefire Amulet. Keep it in your bags, not in the bank; you don't have to wear it. Not attuned yet? Finish the Onyxia attunement quests first, then come back: this part starts by itself once the amulet is in your bags.
-  collect 16309 "Drakefire Amulet" x1 anywhere
-  note "The attunement starts with Helendis Riverhorn at Morgan's Vigil in Burning Steppes." only Alliance
-  note "The attunement starts with Warlord Goretooth at Kargath in the Badlands." only Horde
-
-step Onyxia Hide Backpack: Onyxia's Lair
-  zone Dustwallow Marsh
-  tip A 40-player raid, so join a raid group before you travel. The entrance is in the Wyrmbog, in the south of the zone.
-  note "Fly to Theramore." only Alliance
-  note "Fly to Brackenwall Village." only Horde
-  enter "Onyxia's Lair" @52.1,75.8
+  tip You are attuned if you have the Drakefire Amulet. Keep it in your bags, not in the bank; you don't have to wear it. Not attuned yet? Install the community pack DG Quests and Attunements and follow its guide Onyxia's Lair Attunement. Then come back.
+  collect 16309 "Drakefire Amulet" x1 anywhere either
+  task "Not attuned yet: go on to the Big Bauble Bag" either
 
 step Onyxia Hide Backpack: defeat Onyxia
+  when has 16309
   zone Dustwallow Marsh
-  tip The bag is a random drop and the raid shares the loot. No luck? The raid resets every week, so come back after the reset.
-  kill 10184 "Onyxia" @52.1,75.8 group 40
-  collect 17966 "Onyxia Hide Backpack" @52.1,75.8 group 40
+  tip A 40-player raid, so join a raid group before you travel. The entrance is in the Wyrmbog, in the south of the zone. The bag is a random drop and the raid shares the loot. The raid resets every week.
+  note "Fly to Theramore." only Alliance
+  note "Fly to Brackenwall Village." only Horde
+  kill 10184 "Onyxia" @52.1,75.8 group 40 optional
+  collect 17966 "Onyxia Hide Backpack" @52.1,75.8 group 40 either
+  task "No bag this week: go on to the Big Bauble Bag" either
+
+# ---- 5. Big Bauble Bag: 22 slots, level 60, a 20-player raid, both factions ----
+# Quest and NPC ids, places and order: Method and wow.gg; the quest ids match Out of Games' database.
+# The goals inside the raid use the entrance (Mount Hyjal 89.8,32.7) as their place.
+# The bag became the reward of the last quest in the hotfix of 15 December 2026; whoever finished it
+# before gets the bag from Rix Xizzix.
+
+step Level check: 60 for the Big Bauble Bag
+  tip The Hyjal Summit raid needs level 60. There is no attunement.
+  level 60
+
+step Big Bauble Bag: Hyjal Summit
+  when !turnedin 99602
+  zone Mount Hyjal
+  tip A 20-player raid with 13 bosses, so join a raid group first. The bag is the reward of the last of three quests, all from Jereman, a raven inside the raid. The entrance is north-east of the Summit of Eternity flight point.
+  enter "Hyjal Summit" @89.8,32.7
+
+step Big Bauble Bag: Bandalar, the first boss
+  when !turnedin 99602
+  zone Mount Hyjal
+  tip Jereman flies in after Bandalar dies. Take his quest before the raid moves on.
+  kill 249790 "Bandalar" @89.8,32.7 group 20 optional
+  accept 93314 "The Gods of the Summit" npc 278025 @89.8,32.7 group 20
+
+step Big Bauble Bag: The Gods of the Summit
+  when !turnedin 99602
+  zone Mount Hyjal
+  tip Defeat the bosses of the Verdant Labyrinth, the Undergrove and the Southern Peaks. Jereman waits at the bottom of the stairs up to the Council of Thorns.
+  complete 93314 "The Gods of the Summit" @89.8,32.7 group 20
+  turnin 93314 "The Gods of the Summit" npc 278025 @89.8,32.7
+  accept 99600 "The Darkness Below" npc 278025 @89.8,32.7
+
+step Big Bauble Bag: The Darkness Below
+  when !turnedin 99602
+  zone Mount Hyjal
+  tip Go down into the Rootspire and defeat Nythus the Dreambound. Jereman lands where you fought him. Take the last quest before the raid pulls the Wild King.
+  complete 99600 "The Darkness Below" @89.8,32.7 group 20
+  turnin 99600 "The Darkness Below" npc 278025 @89.8,32.7
+  accept 99602 "The Wild King Must Die" npc 278025 @89.8,32.7
+
+step Big Bauble Bag: The Wild King Must Die
+  when !turnedin 99602
+  zone Mount Hyjal
+  tip Defeat the Wild King, Valdrus Blackthorne, the last boss. Then take the portal back to Jereman, where you fought Nythus.
+  complete 99602 "The Wild King Must Die" @89.8,32.7 group 20
+  turnin 99602 "The Wild King Must Die" npc 278025 @89.8,32.7 -- Your reward is the Big Bauble Bag
+
+step Big Bauble Bag: no bag from the quest?
+  when turnedin 99602
+  when !has 294110
+  zone Stranglethorn Vale
+  tip Only for characters who finished the last quest before 15 December 2026, when it had no reward. Rix Xizzix in Booty Bay, near the Auction House, gives you the bag.
+  collect 294110 "Big Bauble Bag" npc 214954 @28.4,75.8
