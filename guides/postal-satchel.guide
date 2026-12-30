@@ -13,7 +13,7 @@ reward item 17966 "Onyxia Hide Backpack"
 reward item 294110 "Big Bauble Bag"
 reward text +5% run and swim speed
 why Five big bags: Red Bag (16), Hyjal Postal Satchel (18), Barkskin Satchel (18), Onyxia Hide Backpack (18), Big Bauble Bag (22).
-version 7
+version 8
 
 # Order chosen by Marcelo: Red Bag, Hyjal Postal Satchel, Barkskin Satchel, Onyxia Hide Backpack,
 # Big Bauble Bag. Everything to buy for the whole guide goes in the first step.
@@ -267,11 +267,23 @@ step Barkskin Satchel: Totemics and Fel-Tenders
   kill 252116 "Deadwood Totemic" x8 quest 93826.1
   kill 252096 "Deadwood Fel-Tender" x8 quest 93826.2
 
-step Barkskin Satchel: free the Matriarch
-  tip Enter Deadwood Den and follow the tunnel north-east. A Deadwood Warden near the cage has the key. The walk out is slow. Stay off the bottom pond: a level 59 elite is there.
+step Barkskin Satchel: the caged Matriarch
+  tip Enter Deadwood Den and follow the tunnel north-east. Stay off the bottom pond: a level 59 elite is there.
   goto 24.1,63.7 "Mouth of Deadwood Den"
   accept 91698 "Barkskin Breakout" @31.5,58.6
-  collect 272936 "Deadwood Key" quest 91698.1 @31.1,57.4
+
+# The `loop` points set the size of the circles. Without them Polestar draws one 125-yard circle round all the
+# Deadwood Wardens. These two hold the three spawns closest to the cage, and where recorded players got the key.
+step Barkskin Satchel: Deadwood Key
+  loop
+  when onquest 91698
+  tip A Deadwood Warden near the cage has the key.
+  goto 31.2,57.7 r 15
+  goto 30.7,58.5 r 15
+  collect 272936 "Deadwood Key" quest 91698.1
+
+step Barkskin Satchel: free the Matriarch
+  tip The walk out is slow.
   turnin 91698 "Barkskin Breakout" @31.5,58.6
   accept 91696 "Open Season" @31.5,58.6
   complete 91696 "Open Season" @30.9,58.1
