@@ -177,7 +177,7 @@ step Hyjal Satchel: claim your rewards
 # (GPL-3.0); reputation per quest: Wowhead (WoW: Forever).
 # Every character starts at Hostile, 3,400 below Neutral, so Honored is 12,400 away. The 17 quests below that give reputation
 # pay 5,250 of it. Beads for Brerufa (93925) pays 150 for 8 beads and covers the rest: about 48 hand-ins.
-# Fewer in practice: the chat also showed +5 reputation in Deadwood Den, probably from a kill (seen in game 2026-12-30).
+# Fewer in practice: Deadwood kills give 5 or 6 reputation each (seen in game 2026-12-30, at Unfriendly).
 # Which quests wait for Neutral or Friendly is worked out from the quests' chains and from a Wowhead
 # player's note that each standing opens about 1,500 worth: to confirm in game.
 
@@ -192,7 +192,7 @@ step Barkskin Satchel: Brerufa
 
 step Barkskin Satchel: Deadwood Den Guardians
   loop
-  tip Loot every furbolg and keep all Deadwood Tribal Beads: they are your reputation and the price of the bag.
+  tip Loot every Deadwood furbolg and keep all Deadwood Tribal Beads: they are your reputation and the price of the bag. Each kill gives about 5 reputation too.
   goto 23.4,70
   goto 22.3,66
   goto 23.8,64
@@ -286,7 +286,7 @@ step Barkskin Satchel: Deadwood Key
   collect 272936 "Deadwood Key" quest 91698.1
 
 # Polestar leads an escort to the place on `complete`, so that is the way out of the den, not the cage.
-# The mouth of the den is an estimate until the exact spot is read in game.
+# Marcelo saw it complete at 24,64 on screen, just outside the mouth.
 step Barkskin Satchel: free the Matriarch
   tip Stay close to the Matriarch and walk with her to the mouth of the den. The walk is slow.
   turnin 91698 "Barkskin Breakout" @31.5,58.6
