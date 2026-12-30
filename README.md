@@ -8,4 +8,4 @@ A Polestar community guide for WoW: Forever.
 | 2 | Hyjal Postal Satchel | 18 | In the guide |
 | 3 | Barkskin Satchel | 18 | In the guide |
 | 4 | Onyxia Hide Backpack | 18 | In the guide (raid part; needs the attunement) |
-| 5 | Big Bauble Bag | 22 | Planned |
+| 5 | Big Bauble Bag | 22 | In the guide |
