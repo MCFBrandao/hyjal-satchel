@@ -428,7 +428,7 @@ step Red Bag: the smugglers' camp
 # Routes, NPC and quest places: Polestar's own Mount Hyjal guide, forever-db and player recordings
 # (GPL-3.0); reputation per quest: Wowhead (WoW: Forever).
 # Every character starts at Hostile, 3,400 below Neutral, so Honored is 12,400 away. The 17 quests below that give reputation
-# pay 5,250 of it. Beads for Brerufa (93925) pays 150 for 8 beads and covers the rest: about 48 hand-ins.
+# pay 5,250 of it (the Horde has one more, Farsight Guided, for 200). Beads for Brerufa (93925) pays 150 for 8 beads and covers the rest: about 48 hand-ins.
 # Fewer in practice: Deadwood kills give 5 or 6 reputation each (seen in game 2026-12-30, at Unfriendly).
 # Kills still give reputation at Neutral (Marcelo, 2026-12-30), and up to Revered (zockify.com). About half of the kills
 # drop a bead, so 8 beads are about 16 kills: 150 + 16 x 5.5 = about 240 reputation per hand-in while kills count.
@@ -444,9 +444,15 @@ step Level check: 54 for the Barkskin Satchel
 step Barkskin Satchel: Farsight Guided
   only Horde
   zone Mount Hyjal
-  tip Optional, for 200 Barkskin reputation, about one bead hand-in less. Thark Gorax waits by the road in the east of the zone, and Ortak Lomgok is the innkeeper of Elderwild in the west.
-  accept 96830 "Farsight Guided" @79.6,70.7 optional
-  turnin 96830 "Farsight Guided" @13,52.9 optional
+  tip Optional: 200 Barkskin reputation, about one bead hand-in less. Thark Gorax waits by the road in the east of the zone, and Ortak Lomgok is the innkeeper of Elderwild in the west.
+  accept 96830 "Farsight Guided" @79.6,70.7 either
+  task "Skip it: hand in more beads instead" either
+
+step Barkskin Satchel: Ortak Lomgok in Elderwild
+  only Horde
+  when onquest 96830
+  zone Mount Hyjal
+  turnin 96830 "Farsight Guided" @13,52.9
 
 step Barkskin Satchel: Brerufa
   zone Mount Hyjal
