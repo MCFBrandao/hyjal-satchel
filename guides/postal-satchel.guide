@@ -650,7 +650,8 @@ step Barkskin Satchel: Deadwood Den
   kill 259875 "Chieftain Deeproar" quest 95107.1 @26.36,59.69
   collect 268507 "Broken Staff" quest 95107.2 @26.36,59.69
   kill 259876 "Deadwood Death Mystic" x2 quest 95108.1 @28.9,60.2
-  complete 95108 "Mystic Mix" @28.9,60.2 -- Destroy the two cauldrons in the den
+  kill 260373 "First Cauldron" quest 95108.2 @30.26,58.11 -- Destroy the cauldron
+  kill 260374 "Second Cauldron" quest 95108.3 @31.16,56.67 -- Destroy the cauldron
   use 274373 "Barkskin Purification Tonic" quest 95273.1 @31.8,60.9
 
 step Barkskin Satchel: out of Deadwood Den
