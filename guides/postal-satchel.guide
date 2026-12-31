@@ -433,8 +433,7 @@ step Red Bag: the smugglers' camp
 # Kills still give reputation at Neutral (Marcelo, 2026-12-30), and up to Revered (zockify.com). About half of the kills
 # drop a bead, so 8 beads are about 16 kills: 150 + 16 x 5.5 = about 240 reputation per hand-in while kills count.
 # Marcelo stood at Unfriendly 2547/3000 after the first quests, so 3 hand-ins from Neutral. Quests alone would leave 8.
-# Which quests wait for Neutral or Friendly is worked out from the quests' chains and from a Wowhead
-# player's note that each standing opens about 1,500 worth: to confirm in game.
+# Mystic Mix, Deeproar Down, Shatter the Stonewatchers and the second Water of Hyjal open at Friendly (Marcelo, in game).
 
 step Level check: 54 for the Barkskin Satchel
   tip The Barkskin quests start at level 54. Three later ones need level 59.
