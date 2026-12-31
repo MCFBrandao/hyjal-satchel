@@ -1,28 +1,28 @@
 guide hyjal-satchel/postal-satchel
 title Big Bags: 5 End Game Bags (16-22 slots)
-levels 55-60
-zone Tanaris
+levels 56-60
+zone Mount Hyjal
 category Miscellaneous
 coords live
 keywords bag, satchel, red bag, hyjal, onyxia, bauble
-reward item 226697 "Red Bag"
 reward item 260307 "Hyjal Postal Satchel"
 reward item 260308 "Hyjal Postal Clasp"
+reward item 226697 "Red Bag"
 reward item 262801 "Barkskin Satchel"
 reward item 17966 "Onyxia Hide Backpack"
 reward item 294110 "Big Bauble Bag"
 reward text +5% run and swim speed
-why Five big bags: Red Bag (16), Hyjal Postal Satchel (18), Barkskin Satchel (18), Onyxia Hide Backpack (18), Big Bauble Bag (22).
-version 7
+why Five big bags: Hyjal Postal Satchel (18), Red Bag (16), Barkskin Satchel (18), Onyxia Hide Backpack (18), Big Bauble Bag (22).
+version 8
 
-# Order chosen by Marcelo: Red Bag, Hyjal Postal Satchel, Barkskin Satchel, Onyxia Hide Backpack,
+# Order chosen by Marcelo: Hyjal Postal Satchel (its Clasp gives swim speed), Red Bag, Barkskin Satchel, Onyxia Hide Backpack,
 # Big Bauble Bag. Everything to buy for the whole guide goes in the first step.
 
 # Marcelo's standard: a level check before each bag. A `level` goal ticks itself for a character
 # already there and holds the guide for one who isn't.
-step Level check: 55 for the Red Bag
-  tip The Red Bag quests need level 55.
-  level 55
+step Level check: 56 for the Hyjal Satchel
+  tip The Hyjal Satchel quests need level 56. At 55 you can skip ahead to the Red Bag.
+  level 56
 
 # ---- Shopping ----
 
@@ -34,64 +34,7 @@ step Shopping: Auction House
   auction 8827 "Draught of Water Walking" x1 either
   task "Skip it: the quest gives you a swim potion" either
 
-# ---- 1. Red Bag: 16 slots, level 55, every class and both factions ----
-
-step Red Bag: the Half-Buried Mech
-  zone Tanaris
-  tip On the beach at the far south of Tanaris.
-  accept 84135 "Beach Bot" @59.2,91.5
-  turnin 84135 "Beach Bot" @59.2,91.5 -- Click the hatch on the same mech, you don't need a rock
-  accept 84137 "Mechanical Romance" @59.2,91.5
-
-# Marcelo, in game (30 December 2026): start from the sand spit at 59,93 with full health and one potion, and
-# swim straight to the island. Fatigue does not end at the light, only close to the island's beach.
-# The island and the platform are south of the Tanaris map, where the game gives Kalimdor coordinates (map
-# 1414). Up to 1.0.7 the guide had them on the Tanaris map, about 1,200 yards too close to the shore.
-# The spots on map 1414 are Marcelo's own, from /polestar where.
-step Red Bag: get ready for the swim
-  when !turnedin 84137
-  zone Tanaris
-  tip Stand on the tip of the sand spit and wait until you are at full health. Don't go during a sandstorm, and take off other swim speed gear: it slows the potion down.
-  goto 59,93 "Tip of the sand spit" r 30
-
-step Red Bag: swim to the island
-  when !turnedin 84137
-  zone Tanaris
-  tip Use one potion and swim straight to the closest beach of the island, to the right of the light. Don't stop, and don't go to the light: fatigue only ends near the beach.
-  use 226856 "Guided Buoyancy Accelerant" anywhere optional -- It keeps you swimming forward. Click the buff off to stop
-  goto 59.1,98.13 map 1414 "Island beach" r 40
-
-step Red Bag: cross the island
-  when !turnedin 84137
-  zone Tanaris
-  tip Get back to full health on the beach first. Then walk across the island to its south shore, where you can see the platform Dr. Jurgens is on.
-  goto 59.15,99.33 map 1414 "South shore" r 20
-
-step Red Bag: Dr. Jurgens
-  zone Tanaris
-  tip Swim around the platform to its far side, where a wooden ramp comes down to the water. Walk up the ramp to Dr. Jurgens.
-  goto 59.18,99.74 map 1414 "Foot of the ramp" r 10
-  turnin 84137 "Mechanical Romance" map 1414 @59.16,99.63 -- On an upper level of the platform
-  accept 84138 "Frosty Favors" map 1414 @59.16,99.63
-
-step Red Bag: Nami in Everlook
-  zone Winterspring
-  tip The swim potion has 3 charges, so you have one for the swim back. Start it at full health from the island's north beach.
-  turnin 84138 "Frosty Favors" @61.2,37
-  accept 84146 "Red Bag Blues" @61.2,37
-
-step Red Bag: the smugglers' camp
-  zone Burning Steppes
-  tip Level 59 smugglers and bootleggers guard the camp.
-  goto 59,29 "Start of the path up"
-  turnin 84146 "Red Bag Blues" @53,24.5 -- Click the Red Bag on the table. You don't go back to Nami
-  note "The Red Bag lowers your stealth by 2 levels while worn. Keep it in a bank slot to avoid that." only Rogue,Druid
-
-# ---- 2. Hyjal Postal Satchel: 18 slots, level 56, both factions ----
-
-step Level check: 56 for the Hyjal Satchel
-  tip The Hyjal Satchel quests need level 56.
-  level 56
+# ---- 1. Hyjal Postal Satchel: 18 slots, level 56, both factions ----
 
 step Hyjal Satchel: Sebelia at the Summit of Eternity
   zone Mount Hyjal
@@ -172,11 +115,73 @@ step Hyjal Satchel: claim your rewards
   zone Mount Hyjal
   turnin 93269 "Top of the Post" @70.8,51.4
 
+# ---- 2. Red Bag: 16 slots, level 55, every class and both factions ----
+
+step Level check: 55 for the Red Bag
+  tip The Red Bag quests need level 55.
+  level 55
+
+step Red Bag: the Half-Buried Mech
+  zone Tanaris
+  tip On the beach at the far south of Tanaris.
+  accept 84135 "Beach Bot" @59.2,91.5
+  turnin 84135 "Beach Bot" @59.2,91.5 -- Click the hatch on the same mech, you don't need a rock
+  accept 84137 "Mechanical Romance" @59.2,91.5
+
+# Marcelo, in game (30 December 2026): start from the sand spit at 59,93 with full health and one potion, and
+# swim straight to the island. Fatigue does not end at the light, only close to the island's beach.
+# The island and the platform are south of the Tanaris map, where the game gives Kalimdor coordinates (map
+# 1414). Up to 1.0.7 the guide had them on the Tanaris map, about 1,200 yards too close to the shore.
+# Swim gear: a Wowhead player (Zafas, quest 84137) fell from about 150% to 116% with the potion plus a belt or cloak with
+# swim speed. Not tested with the Clasp, so it comes off for the potion. Marcelo:
+# dying removes the potion's buff, and then the Clasp helps.
+# The spots on map 1414 are Marcelo's own, from /polestar where.
+step Red Bag: get ready for the swim
+  when !turnedin 84137
+  zone Tanaris
+  tip Stand on the tip of the sand spit and wait until you are at full health. Don't go during a sandstorm, and take off all other swim speed gear, the Hyjal Postal Clasp too: it can slow the potion down. Keep the Clasp in your bags for later.
+  goto 59,93 "Tip of the sand spit" r 30
+
+step Red Bag: swim to the island
+  when !turnedin 84137
+  zone Tanaris
+  tip Use one potion and swim straight to the closest beach of the island, to the right of the light. Don't stop, and don't go to the light: fatigue only ends near the beach. If you die, you lose the potion's effect: put on the Hyjal Postal Clasp to swim faster without it.
+  use 226856 "Guided Buoyancy Accelerant" anywhere optional -- It keeps you swimming forward. Click the buff off to stop
+  goto 59.1,98.13 map 1414 "Island beach" r 40
+
+step Red Bag: cross the island
+  when !turnedin 84137
+  zone Tanaris
+  tip Get back to full health on the beach first. Then walk across the island to its south shore, where you can see the platform Dr. Jurgens is on.
+  goto 59.15,99.33 map 1414 "South shore" r 20
+
+step Red Bag: Dr. Jurgens
+  zone Tanaris
+  tip Swim around the platform to its far side, where a wooden ramp comes down to the water. Walk up the ramp to Dr. Jurgens.
+  goto 59.18,99.74 map 1414 "Foot of the ramp" r 10
+  turnin 84137 "Mechanical Romance" map 1414 @59.16,99.63 -- On an upper level of the platform
+  accept 84138 "Frosty Favors" map 1414 @59.16,99.63
+
+step Red Bag: Nami in Everlook
+  zone Winterspring
+  tip The swim potion has 3 charges, so you have one for the swim back. Start it at full health from the island's north beach.
+  turnin 84138 "Frosty Favors" @61.2,37
+  accept 84146 "Red Bag Blues" @61.2,37
+
+step Red Bag: the smugglers' camp
+  zone Burning Steppes
+  tip Level 59 smugglers and bootleggers guard the camp.
+  goto 59,29 "Start of the path up"
+  turnin 84146 "Red Bag Blues" @53,24.5 -- Click the Red Bag on the table. You don't go back to Nami
+  note "The Red Bag lowers your stealth by 2 levels while worn. Keep it in a bank slot to avoid that." only Rogue,Druid
+
 # ---- 3. Barkskin Satchel: 18 slots, Honored with Barkskin Burrow, both factions ----
 # Routes, NPC and quest places: Polestar's own Mount Hyjal guide, forever-db and player recordings
 # (GPL-3.0); reputation per quest: Wowhead (WoW: Forever).
 # Every character starts at Hostile, 3,400 below Neutral, so Honored is 12,400 away. The 17 quests below that give reputation
 # pay 5,250 of it. Beads for Brerufa (93925) pays 150 for 8 beads and covers the rest: about 48 hand-ins.
+# Fewer in practice: Deadwood kills give 5 or 6 reputation each (seen in game 2026-12-30, at Unfriendly).
+# Marcelo stood at Unfriendly 2547/3000 after the first quests, so 3 hand-ins from Neutral. Quests alone would leave 8.
 # Which quests wait for Neutral or Friendly is worked out from the quests' chains and from a Wowhead
 # player's note that each standing opens about 1,500 worth: to confirm in game.
 
@@ -191,7 +196,7 @@ step Barkskin Satchel: Brerufa
 
 step Barkskin Satchel: Deadwood Den Guardians
   loop
-  tip Loot every furbolg and keep all Deadwood Tribal Beads: they are your reputation and the price of the bag.
+  tip Loot every Deadwood furbolg and keep all Deadwood Tribal Beads: they are your reputation and the price of the bag. Each kill gives about 5 reputation too.
   goto 23.4,70
   goto 22.3,66
   goto 23.8,64
@@ -267,14 +272,30 @@ step Barkskin Satchel: Totemics and Fel-Tenders
   kill 252116 "Deadwood Totemic" x8 quest 93826.1
   kill 252096 "Deadwood Fel-Tender" x8 quest 93826.2
 
-step Barkskin Satchel: free the Matriarch
-  tip Enter Deadwood Den and follow the tunnel north-east. A Deadwood Warden near the cage has the key. The walk out is slow. Stay off the bottom pond: a level 59 elite is there.
+step Barkskin Satchel: the caged Matriarch
+  tip Enter Deadwood Den and follow the tunnel north-east. Stay off the bottom pond: a level 59 elite is there.
   goto 24.1,63.7 "Mouth of Deadwood Den"
   accept 91698 "Barkskin Breakout" @31.5,58.6
-  collect 272936 "Deadwood Key" quest 91698.1 @31.1,57.4
+
+# The `loop` points set the size of the circles. Without them Polestar draws one 125-yard circle round all the
+# Deadwood Wardens. The first two hold the three spawns closest to the cage, and where recorded players got the
+# key. The third is where Marcelo got it (29,58 on screen; the Warden spawn there is 29.4,58.4).
+step Barkskin Satchel: Deadwood Key
+  loop
+  when onquest 91698
+  tip More than one Deadwood Warden can have the key. Start with the ones next to the cage, then go west.
+  goto 31.2,57.7 r 15
+  goto 30.7,58.5 r 15
+  goto 29.4,58.4 r 20
+  collect 272936 "Deadwood Key" quest 91698.1
+
+# Polestar leads an escort to the place on `complete`, so that is the way out of the den, not the cage.
+# Marcelo saw it complete at 24,64 on screen, just outside the mouth.
+step Barkskin Satchel: free the Matriarch
+  tip Stay close to the Matriarch and walk with her to the mouth of the den. The walk is slow.
   turnin 91698 "Barkskin Breakout" @31.5,58.6
   accept 91696 "Open Season" @31.5,58.6
-  complete 91696 "Open Season" @30.9,58.1
+  complete 91696 "Open Season" @24.1,63.7
 
 step Barkskin Satchel: hand in at the burrow
   turnin 91696 "Open Season" @20.6,71.6 -- Brerufa, outside
@@ -282,11 +303,10 @@ step Barkskin Satchel: hand in at the burrow
   turnin 93825 "Barkbound Blessings" @20.8,79.8 -- Suma Mossmane
   turnin 93827 "Windswept Wards" @20.6,78.8 -- Thobon Sapclaw
   accept 94504 "Barkskin Beginnings" @21.6,79 -- Elder Mistpaw
-  accept 96666 "Burrow Bonding" @21.6,79.4 -- Elder Pinespeaker
 
 step Barkskin Satchel: beads to Neutral
   loop
-  tip Give Brerufa 8 Deadwood Tribal Beads for 150 reputation, as many times as it takes. About 8 hand-ins if you did every quest.
+  tip Give Brerufa 8 Deadwood Tribal Beads for 150 reputation, as many times as it takes. About 3 to 6 hand-ins if you did every quest: the furbolgs you kill count too.
   goto 24,70
   goto 25.4,74
   goto 28.4,74.4
@@ -297,9 +317,11 @@ step Barkskin Satchel: beads to Neutral
   turnin 93925 "Beads for Brerufa" direct optional @20.6,71.6
   rep 2747 "Barkskin Burrow" Neutral
 
+# Burrow Bonding asks for Friendly. Elder Pinespeaker did not offer it at Unfriendly (seen in game 2026-12-30).
 step Barkskin Satchel: Neutral quests
   tip Fennar's and Dala's quests need level 59.
   turnin 94504 "Barkskin Beginnings" @21.6,79 -- Elder Mistpaw
+  accept 96666 "Burrow Bonding" @21.6,79.4 -- Elder Pinespeaker
   accept 93833 "Wicked Wisdom" @21.6,79.4 -- Elder Pinespeaker
   accept 93834 "Burrow Beetles" lvl 59 @21,78.6 -- Dala Fairmaw
   accept 93828 "Herbs of the Hollow" lvl 59 @20.2,78.2 -- Fennar Mossmane
@@ -335,7 +357,7 @@ step Barkskin Satchel: hand in the Neutral quests
 
 step Barkskin Satchel: beads to Friendly
   loop
-  tip About 10 hand-ins of 8 beads if you did every quest.
+  tip At most about 10 hand-ins of 8 beads if you did every quest.
   goto 24,70
   goto 25.4,74
   goto 28.4,74.4
@@ -382,7 +404,7 @@ step Barkskin Satchel: hand in the Friendly quests
 
 step Barkskin Satchel: beads to Honored
   loop
-  tip The long part: about 30 hand-ins of 8 beads if you did every quest. Keep 15 beads for the bag.
+  tip The long part: at most about 30 hand-ins of 8 beads if you did every quest. Keep 15 beads for the bag.
   goto 24,70
   goto 25.4,74
   goto 28.4,74.4
