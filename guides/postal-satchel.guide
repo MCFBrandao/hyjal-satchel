@@ -430,7 +430,7 @@ step Red Bag: the smugglers' camp
 # Every character starts at Hostile, 3,400 below Neutral, so Honored is 12,400 away. The 17 quests below that give reputation
 # pay 5,250 of it. Beads for Brerufa (93925) pays 150 for 8 beads and covers the rest: about 48 hand-ins.
 # Fewer in practice: Deadwood kills give 5 or 6 reputation each (seen in game 2026-12-30, at Unfriendly).
-# Kills still give reputation at Neutral (Marcelo, 2026-12-30); from Friendly on is not checked yet. About half of the kills
+# Kills still give reputation at Neutral (Marcelo, 2026-12-30), and up to Revered (zockify.com). About half of the kills
 # drop a bead, so 8 beads are about 16 kills: 150 + 16 x 5.5 = about 240 reputation per hand-in while kills count.
 # Marcelo stood at Unfriendly 2547/3000 after the first quests, so 3 hand-ins from Neutral. Quests alone would leave 8.
 # Which quests wait for Neutral or Friendly is worked out from the quests' chains and from a Wowhead
@@ -439,6 +439,14 @@ step Red Bag: the smugglers' camp
 step Level check: 54 for the Barkskin Satchel
   tip The Barkskin quests start at level 54. Three later ones need level 59.
   level 54
+
+# The only Barkskin quest that was missing. It is outside the burrow, so it stays optional.
+step Barkskin Satchel: Farsight Guided
+  only Horde
+  zone Mount Hyjal
+  tip Optional, for 200 Barkskin reputation, about one bead hand-in less. Thark Gorax waits by the road in the east of the zone, and Ortak Lomgok is the innkeeper of Elderwild in the west.
+  accept 96830 "Farsight Guided" @79.6,70.7 optional
+  turnin 96830 "Farsight Guided" @13,52.9 optional
 
 step Barkskin Satchel: Brerufa
   zone Mount Hyjal
@@ -557,7 +565,7 @@ step Barkskin Satchel: hand in at the burrow
 
 step Barkskin Satchel: beads to Neutral
   loop
-  tip Give Brerufa 8 Deadwood Tribal Beads for 150 reputation, as many times as it takes. About 3 to 6 hand-ins if you did every quest: the furbolgs you kill count too.
+  tip Give Brerufa 8 Deadwood Tribal Beads for 150 reputation, as many times as it takes. About 3 to 6 hand-ins if you did every quest: the furbolgs you kill count too. At Neutral, go back to the burrow right away: five new quests open there.
   goto 24,70
   goto 25.4,74
   goto 28.4,74.4
@@ -608,7 +616,7 @@ step Barkskin Satchel: hand in the Neutral quests
 
 step Barkskin Satchel: beads to Friendly
   loop
-  tip About 7 hand-ins of 8 beads if you did every quest. The Deadwood furbolgs you kill still give reputation too.
+  tip About 7 hand-ins of 8 beads if you did every quest. The Deadwood furbolgs you kill still give reputation too. At Friendly, go back to the burrow right away for four more quests.
   goto 24,70
   goto 25.4,74
   goto 28.4,74.4
@@ -655,7 +663,7 @@ step Barkskin Satchel: hand in the Friendly quests
 
 step Barkskin Satchel: beads to Honored
   loop
-  tip The long part: about 20 to 30 hand-ins of 8 beads if you did every quest. Keep 15 beads for the bag.
+  tip The long part: about 20 hand-ins of 8 beads if you did every quest. Keep 15 beads for the bag.
   goto 24,70
   goto 25.4,74
   goto 28.4,74.4
