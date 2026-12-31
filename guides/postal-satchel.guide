@@ -647,8 +647,8 @@ step Barkskin Satchel: into Deadwood Den
 
 step Barkskin Satchel: Deadwood Den
   tip Follow the tunnel north-east and stay inside. If the arrow points up or back outside, ignore it. The tonic summons a level 59 elite at the pond at the bottom, about 14,000 health: bring a friend if you can.
-  kill 259875 "Chieftain Deeproar" quest 95107.1 @26.5,59.4
-  collect 268507 "Broken Staff" quest 95107.2 @26.5,59.4
+  kill 259875 "Chieftain Deeproar" quest 95107.1 @26.36,59.69
+  collect 268507 "Broken Staff" quest 95107.2 @26.36,59.69
   kill 259876 "Deadwood Death Mystic" x2 quest 95108.1 @28.9,60.2
   complete 95108 "Mystic Mix" @28.9,60.2 -- Destroy the two cauldrons in the den
   use 274373 "Barkskin Purification Tonic" quest 95273.1 @31.8,60.9
