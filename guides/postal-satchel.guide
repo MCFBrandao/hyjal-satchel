@@ -14,7 +14,7 @@ reward item 17966 "Onyxia Hide Backpack"
 reward item 294110 "Big Bauble Bag"
 reward text +5% run and swim speed
 why Six big bags: Demon Hide Sack (16), Hyjal Postal Satchel (18), Red Bag (16), Barkskin Satchel (18), Onyxia Hide Backpack (18), Big Bauble Bag (22).
-version 10
+version 11
 
 # Order chosen by Marcelo: Demon Hide Sack, Hyjal Postal Satchel (its Clasp gives swim speed), Red Bag, Barkskin Satchel, Onyxia Hide Backpack,
 # Big Bauble Bag. Everything to buy for the whole guide goes in the first step.
@@ -47,13 +47,13 @@ step Demon Hide Sack: Ambassador Ardalan
   level 50
   accept 2783 "Petty Squabbles" @67.6,19.3
 
-step Demon Hide Sack: the Fallen Hero
+step Demon Hide Sack: the Fallen Hero of the Horde
   only Alliance
   zone Swamp of Sorrows
   tip The ghostly orc stands by the road at the pass between the Blasted Lands and the swamp. Keep away from Stonard, the Horde town to the north-east.
   turnin 2783 "Petty Squabbles" @34.3,66.1
 
-step Demon Hide Sack: the Fallen Hero
+step Demon Hide Sack: the Fallen Hero of the Horde
   only Horde
   zone Swamp of Sorrows
   tip The ghostly orc stands by the road at the pass into the Blasted Lands, south-west of Stonard. Listen to the whole story.
@@ -76,7 +76,7 @@ step Demon Hide Sack: the Swamp Talker
   tip A level 50 murloc in the south-east of the swamp.
   collect 8463 "Warchief's Orders" quest 2623.1 @60.9,84.2
 
-step Demon Hide Sack: back to the Fallen Hero
+step Demon Hide Sack: back to the Fallen Hero of the Horde
   only Horde
   zone Swamp of Sorrows
   turnin 2623 "The Swamp Talker" @34.3,66.1
@@ -639,13 +639,24 @@ step Barkskin Satchel: Friendly quests
   accept 93832 "Shatter the Stonewatchers" @21.6,79 -- Elder Mistpaw
   accept 95273 "Water of Hyjal" @20.2,78.2 -- Fennar Mossmane
 
+# The chief, the mystics and the cauldrons have no height in Polestar's data, so the route led over the hill above the
+# den (Marcelo, in game 2026-12-31, 1.0.11). The mouth is a step of its own, so that the arrow goes there first.
+step Barkskin Satchel: into Deadwood Den
+  tip The chief, the mystics and the cauldrons are inside the den, under the hill. Don't take the path over the top. Go in through the mouth, by the pond where you filled the waterskin.
+  goto 24.1,63.7 "Mouth of Deadwood Den"
+
 step Barkskin Satchel: Deadwood Den
-  tip All three are inside the den. The tonic summons a level 59 elite at the pond at the bottom, about 14,000 health: bring a friend if you can.
-  kill 259875 "Chieftain Deeproar" quest 95107.1 @26.5,59.4
-  collect 268507 "Broken Staff" quest 95107.2 @26.5,59.4
+  tip Follow the tunnel north-east and stay inside. If the arrow points up or back outside, ignore it. The tonic summons a level 59 elite at the pond at the bottom, about 14,000 health: bring a friend if you can.
+  kill 259875 "Chieftain Deeproar" quest 95107.1 @26.36,59.69
+  collect 268507 "Broken Staff" quest 95107.2 @26.36,59.69
   kill 259876 "Deadwood Death Mystic" x2 quest 95108.1 @28.9,60.2
-  complete 95108 "Mystic Mix" @28.9,60.2 -- Destroy the two cauldrons in the den
+  kill 260373 "First Cauldron" quest 95108.2 @30.26,58.11 -- Destroy the cauldron
+  kill 260374 "Second Cauldron" quest 95108.3 @31.16,56.67 -- Destroy the cauldron
   use 274373 "Barkskin Purification Tonic" quest 95273.1 @31.8,60.9
+
+step Barkskin Satchel: out of Deadwood Den
+  tip Leave the den the way you came in. The next enemies are outside, north of it.
+  goto 24.1,63.7 "Mouth of Deadwood Den"
 
 step Barkskin Satchel: Eternal Sentries
   loop
