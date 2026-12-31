@@ -133,18 +133,19 @@ step Red Bag: the Half-Buried Mech
 # The island and the platform are south of the Tanaris map, where the game gives Kalimdor coordinates (map
 # 1414). Up to 1.0.7 the guide had them on the Tanaris map, about 1,200 yards too close to the shore.
 # Swim gear: a Wowhead player (Zafas, quest 84137) fell from about 150% to 116% with the potion plus a belt or cloak with
-# swim speed. Not tested with the Clasp, so it comes off for the potion. It still helps on a swim without the potion.
+# swim speed. Not tested with the Clasp, so it comes off for the potion. Marcelo:
+# dying removes the potion's buff, and then the Clasp helps.
 # The spots on map 1414 are Marcelo's own, from /polestar where.
 step Red Bag: get ready for the swim
   when !turnedin 84137
   zone Tanaris
-  tip Stand on the tip of the sand spit and wait until you are at full health. Don't go during a sandstorm, and take off all other swim speed gear, the Hyjal Postal Clasp too: it can slow the potion down.
+  tip Stand on the tip of the sand spit and wait until you are at full health. Don't go during a sandstorm, and take off all other swim speed gear, the Hyjal Postal Clasp too: it can slow the potion down. Keep the Clasp in your bags for later.
   goto 59,93 "Tip of the sand spit" r 30
 
 step Red Bag: swim to the island
   when !turnedin 84137
   zone Tanaris
-  tip Use one potion and swim straight to the closest beach of the island, to the right of the light. Don't stop, and don't go to the light: fatigue only ends near the beach.
+  tip Use one potion and swim straight to the closest beach of the island, to the right of the light. Don't stop, and don't go to the light: fatigue only ends near the beach. If you die, you lose the potion's effect: put on the Hyjal Postal Clasp to swim faster without it.
   use 226856 "Guided Buoyancy Accelerant" anywhere optional -- It keeps you swimming forward. Click the buff off to stop
   goto 59.1,98.13 map 1414 "Island beach" r 40
 
