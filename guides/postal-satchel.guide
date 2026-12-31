@@ -1,10 +1,11 @@
 guide hyjal-satchel/postal-satchel
-title Big Bags: 5 End Game Bags (16-22 slots)
-levels 56-60
-zone Mount Hyjal
+title Big Bags: 6 Big Bags from Level 45 (16-22 slots)
+levels 45-60
+zone Swamp of Sorrows
 category Miscellaneous
 coords live
-keywords bag, satchel, red bag, hyjal, onyxia, bauble
+keywords bag, satchel, demon hide sack, rakhlikh, red bag, hyjal, onyxia, bauble
+reward item 10959 "Demon Hide Sack"
 reward item 260307 "Hyjal Postal Satchel"
 reward item 260308 "Hyjal Postal Clasp"
 reward item 226697 "Red Bag"
@@ -12,17 +13,17 @@ reward item 262801 "Barkskin Satchel"
 reward item 17966 "Onyxia Hide Backpack"
 reward item 294110 "Big Bauble Bag"
 reward text +5% run and swim speed
-why Five big bags: Hyjal Postal Satchel (18), Red Bag (16), Barkskin Satchel (18), Onyxia Hide Backpack (18), Big Bauble Bag (22).
-version 8
+why Six big bags: Demon Hide Sack (16), Hyjal Postal Satchel (18), Red Bag (16), Barkskin Satchel (18), Onyxia Hide Backpack (18), Big Bauble Bag (22).
+version 9
 
-# Order chosen by Marcelo: Hyjal Postal Satchel (its Clasp gives swim speed), Red Bag, Barkskin Satchel, Onyxia Hide Backpack,
+# Order chosen by Marcelo: Demon Hide Sack, Hyjal Postal Satchel (its Clasp gives swim speed), Red Bag, Barkskin Satchel, Onyxia Hide Backpack,
 # Big Bauble Bag. Everything to buy for the whole guide goes in the first step.
 
 # Marcelo's standard: a level check before each bag. A `level` goal ticks itself for a character
 # already there and holds the guide for one who isn't.
-step Level check: 56 for the Hyjal Satchel
-  tip The Hyjal Satchel quests need level 56. At 55 you can skip ahead to the Red Bag.
-  level 56
+step Level check: 45 for the Demon Hide Sack
+  tip The first quests open at level 45 for the Horde and at 50 for the Alliance. The enemies are level 50 to 60, and the last boss needs a group of 5. You can skip ahead to another bag at any time. This bag was suggested by RoadBlock on Discord.
+  level 45
 
 # ---- Shopping ----
 
@@ -34,7 +35,255 @@ step Shopping: Auction House
   auction 8827 "Draught of Water Walking" x1 either
   task "Skip it: the quest gives you a swim potion" either
 
-# ---- 1. Hyjal Postal Satchel: 18 slots, level 56, both factions ----
+# ---- 1. Demon Hide Sack: 16 slots, level 45 (Alliance 50), ends with a level 60 elite, both factions ----
+# Quests, NPCs, objects and places: Polestar's forever-db and its own Azshara and Burning Steppes guides (GPL-3.0).
+# Tactics: player comments on Wowhead (WoW: Forever), mainly quests 2681, 2721, 3510, 3602, 3627 and 3628.
+# Suggested by Discord user RoadBlock. Not tested in game yet.
+
+step Demon Hide Sack: Ambassador Ardalan
+  only Alliance
+  zone Blasted Lands
+  tip Alliance only: this first quest needs level 50. Ardalan is in Nethergarde Keep.
+  level 50
+  accept 2783 "Petty Squabbles" @67.6,19.3
+
+step Demon Hide Sack: the Fallen Hero
+  only Alliance
+  zone Swamp of Sorrows
+  tip The ghostly orc stands by the road at the pass between the Blasted Lands and the swamp. Keep away from Stonard, the Horde town to the north-east.
+  turnin 2783 "Petty Squabbles" @34.3,66.1
+
+step Demon Hide Sack: the Fallen Hero
+  only Horde
+  zone Swamp of Sorrows
+  tip The ghostly orc stands by the road at the pass into the Blasted Lands, south-west of Stonard. Listen to the whole story.
+  accept 2784 "Fall From Grace" @34.3,66.1
+  talk 7572 "Fallen Hero of the Horde" quest 2784.1 @34.3,66.1
+  turnin 2784 "Fall From Grace" @34.3,66.1
+  accept 2621 "The Disgraced One" @34.3,66.1
+
+step Demon Hide Sack: Stonard
+  only Horde
+  zone Swamp of Sorrows
+  turnin 2621 "The Disgraced One" @47.8,54.9 -- Dispatch Commander Ruag
+  accept 2622 "The Missing Orders" @47.8,54.9
+  turnin 2622 "The Missing Orders" @45,57.4 -- Bengor
+  accept 2623 "The Swamp Talker" @45,57.4
+
+step Demon Hide Sack: the Swamp Talker
+  only Horde
+  zone Swamp of Sorrows
+  tip A level 50 murloc in the south-east of the swamp.
+  collect 8463 "Warchief's Orders" quest 2623.1 @60.9,84.2
+
+step Demon Hide Sack: back to the Fallen Hero
+  only Horde
+  zone Swamp of Sorrows
+  turnin 2623 "The Swamp Talker" @34.3,66.1
+
+step Demon Hide Sack: A Tale of Sorrow
+  zone Swamp of Sorrows
+  accept 2801 "A Tale of Sorrow" @34.3,66.1
+  talk 7572 "Fallen Hero of the Horde" quest 2801.1 @34.3,66.1
+  turnin 2801 "A Tale of Sorrow" @34.3,66.1
+  accept 2681 "The Stones That Bind Us" @34.3,66.1
+
+# The credit comes from the stone, not from the kill, so every step says it.
+step Demon Hide Sack: Servants of Grol
+  loop
+  zone Blasted Lands
+  tip Don't just kill the servants. Fight each one next to its small floating stone, and when it is almost dead and stunned, right-click the stone to free it. Clear other enemies first. They respawn in about 5 minutes.
+  goto 43.4,10.6
+  goto 41.2,14.4
+  goto 48.3,42.9
+  kill 7669 "Servant of Grol" x3 quest 2681.2
+
+step Demon Hide Sack: Servants of Sevine
+  loop
+  zone Blasted Lands
+  tip Near the Altar of Storms. Weaken each servant next to its stone, then right-click the stone.
+  goto 38.2,33.9
+  goto 41,40.1
+  goto 43.3,40.7
+  kill 7671 "Servant of Sevine" x3 quest 2681.4
+
+step Demon Hide Sack: Servants of Razelikh
+  loop
+  zone Blasted Lands
+  tip Level 57, around the Dark Portal crater. Weaken each servant next to its stone, then right-click the stone.
+  goto 55.1,48.6
+  goto 54.1,52.5
+  goto 51.7,57.1
+  goto 53.3,58.8
+  goto 62.8,56.8
+  goto 63.1,55.7
+  goto 61.8,51.2
+  kill 7668 "Servant of Razelikh" x9 quest 2681.1
+
+step Demon Hide Sack: Servants of Allistarj
+  loop
+  zone Blasted Lands
+  tip South of the Serpent's Coil cave. Weaken each servant next to its stone, then right-click the stone.
+  goto 64.3,46.8
+  goto 63.3,40.8
+  goto 64.4,34.2
+  kill 7670 "Servant of Allistarj" x3 quest 2681.3
+
+step Demon Hide Sack: Heroes of Old
+  zone Swamp of Sorrows
+  tip Keep one bag slot free: with full bags the chest can give you nothing. It appears right next to Corporal Thund, so dismount to see it.
+  turnin 2681 "The Stones That Bind Us" @34.3,66.1
+  accept 2702 "Heroes of Old" @34.3,66.1
+  turnin 2702 "Heroes of Old" @33.5,66 -- Corporal Thund Splithoof
+  accept 2701 "Heroes of Old" @33.5,66
+  turnin 2701 "Heroes of Old" @33.3,66.2 -- Open the Spectral Lockbox
+  accept 2721 "Kirith" @34.3,66.1
+
+step Demon Hide Sack: Kirith
+  zone Blasted Lands
+  tip Kirith the Damned is a level 55 elite with two guards, at the back of the Serpent's Coil cave. He burns mana, so bring a friend if you can. When he dies, talk to his spirit. It counts even if someone else killed him.
+  turnin 2721 "Kirith" @68.8,31.1 -- Spirit of Kirith
+  accept 2743 "The Cover of Darkness" @68.8,31.1
+
+step Demon Hide Sack: the demon hunter
+  zone Swamp of Sorrows
+  turnin 2743 "The Cover of Darkness" @34.3,66.1
+  accept 2744 "The Demon Hunter" @34.3,66.1
+
+step Demon Hide Sack: Loramus in Azshara
+  zone Azshara
+  tip Loramus is on a large island in the bay, so you have to swim. A few elites are in the water on the way: go around them. Listen to him until each quest is complete.
+  complete 2744 "The Demon Hunter" @60.8,66.4
+  turnin 2744 "The Demon Hunter" @60.8,66.4
+  accept 3141 "Loramus" @60.8,66.4
+  complete 3141 "Loramus" @60.8,66.4
+  turnin 3141 "Loramus" @60.8,66.4
+  accept 3508 "Breaking the Ward" @60.8,66.4
+  complete 3508 "Breaking the Ward" @60.8,66.4 -- Wait for him to finish the spell
+  turnin 3508 "Breaking the Ward" @60.8,66.4
+  accept 3509 "The Name of the Beast" @60.8,66.4
+
+step Demon Hide Sack: Lord Arkkoroc
+  zone Azshara
+  turnin 3509 "The Name of the Beast" @77.1,42.8
+  accept 3510 "The Name of the Beast" @77.1,42.8
+
+step Demon Hide Sack: Hetaera
+  zone Azshara
+  tip Hetaera is a level 55 elite hydra that swims around the small islands. Some players beat her alone, but a second player or a healer helps a lot. Loot all three heads.
+  collect 10599 "Hetaera's Beaten Head" quest 3510.1 @56.7,44.8 group 2
+  collect 10598 "Hetaera's Bloodied Head" quest 3510.2 @56.7,44.8 group 2
+  collect 10600 "Hetaera's Bruised Head" quest 3510.3 @56.7,44.8 group 2
+
+step Demon Hide Sack: back to Lord Arkkoroc
+  zone Azshara
+  turnin 3510 "The Name of the Beast" @77.1,42.8
+  accept 3511 "The Name of the Beast" @77.1,42.8
+
+step Demon Hide Sack: back to Loramus
+  zone Azshara
+  turnin 3511 "The Name of the Beast" @60.8,66.4
+  accept 3602 "Azsharite" @60.8,66.4
+
+# The 36 Azsharite Formation spawn points in Polestar's forever-db.
+step Demon Hide Sack: Crystallized Azsharite
+  loop
+  zone Azshara
+  tip The blue crystals stand on the hilltops and cliffs of the southern peninsula, not on the beach. The path up starts near 47,75. The cliff giants are elite but slow, so go around them, and stay far away from the blue dragon Azuregos.
+  goto 47.4,71.9
+  goto 48.6,74
+  goto 48.5,79.4
+  goto 50.4,80.1
+  goto 51.9,76.7
+  goto 53.8,78.9
+  goto 54.6,82
+  goto 55.6,83.3
+  goto 55.6,87
+  goto 57.3,87
+  goto 58.8,90.1
+  goto 59.4,90.3
+  goto 59.7,90
+  goto 60.1,86.6
+  goto 60.1,83.3
+  goto 59.9,79.9
+  goto 60.3,78.8
+  goto 60.9,79.8
+  goto 62.8,85.9
+  goto 62.6,88
+  goto 63.6,87.9
+  goto 55.3,90.4
+  goto 52.9,89.5
+  goto 52.4,85.4
+  goto 51.8,85.4
+  goto 53,84.7
+  goto 50.2,87.2
+  goto 49.7,85.8
+  goto 47.3,87
+  goto 47.2,87
+  goto 45.2,77.5
+  goto 45.2,69.9
+  goto 45.7,69.5
+  goto 55.3,73.6
+  goto 55.5,74.8
+  goto 56.1,78.8
+  collect 10714 "Crystallized Azsharite" x20 quest 3602.1
+
+step Demon Hide Sack: hand in the Azsharite
+  zone Azshara
+  turnin 3602 "Azsharite" @60.8,66.4
+  accept 3621 "The Formation of Felbane" @60.8,66.4
+
+step Demon Hide Sack: Galvan the Ancient
+  zone Stranglethorn Vale
+  tip Galvan is by a forge on a hill in the north of Stranglethorn, east of the Venture Co. Base Camp. Don't leave while he forges. Pick any of the three weapons and keep it: the last demons shrug off most damage without it.
+  turnin 3621 "The Formation of Felbane" @50.6,20.5
+  accept 3625 "Enchanted Azsharite Fel Weaponry" @50.6,20.5
+  complete 3625 "Enchanted Azsharite Fel Weaponry" @50.6,20.5
+  turnin 3625 "Enchanted Azsharite Fel Weaponry" @50.6,20.5
+  accept 3626 "Return to the Blasted Lands" @50.6,20.5
+
+step Demon Hide Sack: the final objective
+  zone Swamp of Sorrows
+  tip From here on you need a group. If you lost the weapon, ask the Fallen Hero for a Fel Salve.
+  turnin 3626 "Return to the Blasted Lands" @34.3,66.1
+  accept 3627 "Uniting the Shattered Amulet" @34.3,66.1
+
+step Demon Hide Sack: Grol the Destroyer
+  zone Blasted Lands
+  tip Level 58 elite in Dreadmaul Hold, with guards around him. He hits very hard: bring a tank and a healer. Use your Felbane weapon or the Fel Salve on him.
+  collect 10753 "Amulet of Grol" quest 3627.2 @42.6,13 group 3
+
+step Demon Hide Sack: Lady Sevine
+  zone Blasted Lands
+  tip Level 59 elite, next to the Altar of Storms. She summons infernals. Use your Felbane weapon or the Fel Salve on her.
+  collect 10754 "Amulet of Sevine" quest 3627.3 @40.8,30 group 3
+
+step Demon Hide Sack: Archmage Allistarj
+  zone Blasted Lands
+  tip Level 58 elite in the Serpent's Coil cave, the same cave as Kirith: take the left fork before Kirith's room. He is the easiest of the three. Use your Felbane weapon or the Fel Salve on him.
+  collect 10755 "Amulet of Allistarj" quest 3627.1 @66.7,29.2 group 3
+
+step Demon Hide Sack: the united amulet
+  zone Swamp of Sorrows
+  turnin 3627 "Uniting the Shattered Amulet" @34.3,66.1
+  accept 3628 "You Are Rakh'likh, Demon" @34.3,66.1
+
+step Demon Hide Sack: Razelikh the Defiler
+  zone Blasted Lands
+  tip Level 60 elite: bring 5 players. A Rune of the Defiler takes you up the mountain, and your whole party with you, so warn them first. Use the amulet at the altar to summon him. Tank him with your back to the rock, so he can't knock you off. Two more elites join the fight: kill them quickly.
+  goto 48.2,23 "Rune of the Defiler" r 15
+  collect 10759 "Severed Horn of the Defiler" quest 3628.1 @47.4,30.5 group 5
+
+step Demon Hide Sack: claim your bag
+  zone Swamp of Sorrows
+  tip The Rune of Return behind the altar takes you down. Handing in takes your amulet, so help your friends with their kill first.
+  turnin 3628 "You Are Rakh'likh, Demon" @34.3,66.1
+
+# ---- 2. Hyjal Postal Satchel: 18 slots, level 56, both factions ----
+
+step Level check: 56 for the Hyjal Satchel
+  tip The Hyjal Satchel quests need level 56. At 55 you can skip ahead to the Red Bag.
+  level 56
 
 step Hyjal Satchel: Sebelia at the Summit of Eternity
   zone Mount Hyjal
@@ -115,7 +364,7 @@ step Hyjal Satchel: claim your rewards
   zone Mount Hyjal
   turnin 93269 "Top of the Post" @70.8,51.4
 
-# ---- 2. Red Bag: 16 slots, level 55, every class and both factions ----
+# ---- 3. Red Bag: 16 slots, level 55, every class and both factions ----
 
 step Level check: 55 for the Red Bag
   tip The Red Bag quests need level 55.
@@ -175,7 +424,7 @@ step Red Bag: the smugglers' camp
   turnin 84146 "Red Bag Blues" @53,24.5 -- Click the Red Bag on the table. You don't go back to Nami
   note "The Red Bag lowers your stealth by 2 levels while worn. Keep it in a bank slot to avoid that." only Rogue,Druid
 
-# ---- 3. Barkskin Satchel: 18 slots, Honored with Barkskin Burrow, both factions ----
+# ---- 4. Barkskin Satchel: 18 slots, Honored with Barkskin Burrow, both factions ----
 # Routes, NPC and quest places: Polestar's own Mount Hyjal guide, forever-db and player recordings
 # (GPL-3.0); reputation per quest: Wowhead (WoW: Forever).
 # Every character starts at Hostile, 3,400 below Neutral, so Honored is 12,400 away. The 17 quests below that give reputation
@@ -427,7 +676,7 @@ step Barkskin Satchel: 15 beads for the bag
 step Barkskin Satchel: buy the bag
   buy 262801 "Barkskin Satchel" npc 256629 @21,78.6 -- Dala Fairmaw, 15 Deadwood Tribal Beads
 
-# ---- 4. Onyxia Hide Backpack: 18 slots, level 60, a 40-player raid, both factions ----
+# ---- 5. Onyxia Hide Backpack: 18 slots, level 60, a 40-player raid, both factions ----
 # Marcelo's choice: the raid part only, and it starts only for an attuned player. The amulet has to be in
 # the bags to enter, so the `collect` goal is the check. The `task` lines let a player who isn't attuned,
 # or whose raid had no bag this week, go on to the Big Bauble Bag, which needs neither.
@@ -454,7 +703,7 @@ step Onyxia Hide Backpack: defeat Onyxia
   collect 17966 "Onyxia Hide Backpack" @52.1,75.8 group 40 either
   task "No bag this week: go on to the Big Bauble Bag" either
 
-# ---- 5. Big Bauble Bag: 22 slots, level 60, a 20-player raid, both factions ----
+# ---- 6. Big Bauble Bag: 22 slots, level 60, a 20-player raid, both factions ----
 # Quest and NPC ids, places and order: Method and wow.gg; the quest ids match Out of Games' database.
 # The goals inside the raid use the entrance (Mount Hyjal 89.8,32.7) as their place.
 # The bag became the reward of the last quest in the hotfix of 15 December 2026; whoever finished it
