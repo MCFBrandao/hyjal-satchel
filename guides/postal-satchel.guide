@@ -679,7 +679,7 @@ step Barkskin Satchel: hand in the Friendly quests
 
 step Barkskin Satchel: beads to Honored
   loop
-  tip The long part: about 20 hand-ins of 8 beads if you did every quest. Keep 15 beads for the bag.
+  tip The long part: about 20 hand-ins of 8 beads if you did every quest, half of what beads alone would take. The Deadwood furbolgs you kill still give reputation. Keep 15 beads for the bag.
   goto 24,70
   goto 25.4,74
   goto 28.4,74.4
