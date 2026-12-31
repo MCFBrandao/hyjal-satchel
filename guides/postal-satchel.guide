@@ -13,7 +13,7 @@ reward item 17966 "Onyxia Hide Backpack"
 reward item 294110 "Big Bauble Bag"
 reward text +5% run and swim speed
 why Five big bags: Hyjal Postal Satchel (18), Red Bag (16), Barkskin Satchel (18), Onyxia Hide Backpack (18), Big Bauble Bag (22).
-version 8
+version 9
 
 # Order chosen by Marcelo: Hyjal Postal Satchel (its Clasp gives swim speed), Red Bag, Barkskin Satchel, Onyxia Hide Backpack,
 # Big Bauble Bag. Everything to buy for the whole guide goes in the first step.
@@ -321,11 +321,20 @@ step Barkskin Satchel: beads to Neutral
 step Barkskin Satchel: Neutral quests
   tip Fennar's and Dala's quests need level 59.
   turnin 94504 "Barkskin Beginnings" @21.6,79 -- Elder Mistpaw
+  accept 93830 "Water of Hyjal" lvl 59 @20.2,78.2 -- Fennar Mossmane
   accept 96666 "Burrow Bonding" @21.6,79.4 -- Elder Pinespeaker
   accept 93833 "Wicked Wisdom" @21.6,79.4 -- Elder Pinespeaker
   accept 93834 "Burrow Beetles" lvl 59 @21,78.6 -- Dala Fairmaw
   accept 93828 "Herbs of the Hollow" lvl 59 @20.2,78.2 -- Fennar Mossmane
-  accept 93830 "Water of Hyjal" lvl 59 @20.2,78.2 -- Fennar Mossmane
+
+# Marcelo, from the in-game test: Water of Hyjal comes before the other Neutral quests.
+step Barkskin Satchel: fill the waterskin
+  when onquest 93830
+  use 263029 "Empty Waterskin" quest 93830.1 @23,65.2 -- At the edge of the pond outside Deadwood Den
+
+step Barkskin Satchel: hand in Water of Hyjal
+  when onquest 93830
+  turnin 93830 "Water of Hyjal" @20.2,78.2 -- Fennar Mossmane
 
 step Barkskin Satchel: inside the burrow
   when onquest 93828, 93834
@@ -345,15 +354,10 @@ step Barkskin Satchel: Hyjal Owls
   goto 36.6,79.4
   collect 262816 "Intact Owl Body" x5 quest 93833.1
 
-step Barkskin Satchel: fill the waterskin
-  when onquest 93830
-  use 263029 "Empty Waterskin" quest 93830.1 @23,65.2 -- At the edge of the pond outside Deadwood Den
-
 step Barkskin Satchel: hand in the Neutral quests
   turnin 93833 "Wicked Wisdom" @21.6,79.4 -- Elder Pinespeaker
   turnin 93834 "Burrow Beetles" @21,78.6 -- Dala Fairmaw
   turnin 93828 "Herbs of the Hollow" @20.2,78.2 -- Fennar Mossmane
-  turnin 93830 "Water of Hyjal" @20.2,78.2 -- Fennar Mossmane
 
 step Barkskin Satchel: beads to Friendly
   loop
