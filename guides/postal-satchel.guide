@@ -433,6 +433,7 @@ step Red Bag: the smugglers' camp
 # Kills still give reputation at Neutral (Marcelo, 2026-12-30), and up to Revered (zockify.com). About half of the kills
 # drop a bead, so 8 beads are about 16 kills: 150 + 16 x 5.5 = about 240 reputation per hand-in while kills count.
 # Marcelo stood at Unfriendly 2547/3000 after the first quests, so 3 hand-ins from Neutral. Quests alone would leave 8.
+# Marcelo measured 165 per 8 beads with Diplomat (Legacy, Resourcefulness tree, 5 ranks of 2%: Icy Veins); 150 is the base.
 # Mystic Mix, Deeproar Down, Shatter the Stonewatchers and the second Water of Hyjal open at Friendly (Marcelo, in game).
 
 step Level check: 54 for the Barkskin Satchel
@@ -455,7 +456,7 @@ step Barkskin Satchel: Ortak Lomgok in Elderwild
 
 step Barkskin Satchel: Brerufa
   zone Mount Hyjal
-  tip The longest bag of the guide: it needs Honored with Barkskin Burrow, a few hours of furbolgs. Brerufa waits just north of the burrow, in the southwest. Don't attack the Barkskin furbolgs, only the Deadwood.
+  tip The longest bag of the guide: it needs Honored with Barkskin Burrow, a few hours of furbolgs. Brerufa waits just north of the burrow, in the southwest. Don't attack the Barkskin furbolgs, only the Deadwood. The Diplomat talent in your Legacy tree speeds this up: 2% more reputation per point, up to 10%.
   accept 93952 "Balance Through Strength" @20.6,71.6
 
 step Barkskin Satchel: Deadwood Den Guardians
@@ -679,7 +680,7 @@ step Barkskin Satchel: hand in the Friendly quests
 
 step Barkskin Satchel: beads to Honored
   loop
-  tip The long part: about 20 hand-ins of 8 beads if you did every quest. Keep 15 beads for the bag.
+  tip The long part: about 20 hand-ins of 8 beads if you did every quest, half of what beads alone would take. The Deadwood furbolgs you kill still give reputation. Keep 15 beads for the bag.
   goto 24,70
   goto 25.4,74
   goto 28.4,74.4
